@@ -1,3 +1,43 @@
+    // Build autofilled mailto buttons for your inbox
+    let customerActionHtml = '';
+    if (customer.email) {
+      const itemsPlainText = verifiedItems
+        .map(i => `- ${i.qty}x ${i.name}: $${i.lineTotal}`)
+        .join('\n');
+
+      const receiptSubject = encodeURIComponent(`Your Atomic Bakery Receipt — Order #${orderNumber}`);
+      const receiptBody = encodeURIComponent(
+        `Hi ${customer.name},\n\n` +
+        `Thank you for ordering from Atomic Bakery! Here is your receipt for Order #${orderNumber}:\n\n` +
+        `${itemsPlainText}\n\n` +
+        `Order Type: ${orderMethod === 'pickup' ? 'Click & Collect (123 Bakery Lane — ready in ~15 mins)' : `Delivery to ${customer.address}`}\n` +
+        `Total: $${grandTotal} NZD\n\n` +
+        `Warm regards,\nAtomic Bakery`
+      );
+
+      const contactSubject = encodeURIComponent(`Question about your Atomic Bakery Order #${orderNumber}`);
+      const contactBody = encodeURIComponent(
+        `Hi ${customer.name},\n\n` +
+        `We're preparing your Atomic Bakery order #${orderNumber} and wanted to check with you regarding...\n\n` +
+        `Thanks,\nAtomic Bakery`
+      );
+
+      customerActionHtml = `
+        <p><strong>Email:</strong> <a href="mailto:${customer.email}">${customer.email}</a></p>
+        <div style="margin: 16px 0; padding: 14px; background-color: #f8eee2; border-radius: 8px;">
+          <p style="margin: 0 0 10px 0; font-weight: bold; color: #1e6f69;">Quick Customer Actions:</p>
+          <a href="mailto:${customer.email}?subject=${receiptSubject}&body=${receiptBody}"
+             style="display: inline-block; background-color: #ff694f; color: #ffffff; text-decoration: none; padding: 10px 14px; border-radius: 6px; font-weight: bold; margin-right: 8px; margin-bottom: 6px;">
+            🧾 Send Autofilled Receipt
+          </a>
+          <a href="mailto:${customer.email}?subject=${contactSubject}&body=${contactBody}"
+             style="display: inline-block; background-color: #1e6f69; color: #ffffff; text-decoration: none; padding: 10px 14px; border-radius: 6px; font-weight: bold; margin-bottom: 6px;">
+            💬 Contact Customer
+          </a>
+        </div>
+      `;
+    }
+
 export async function onRequestPost(context) {
   const { request, env } = context;
 
@@ -74,6 +114,19 @@ const CATALOG = {
           <h2>Atomic Bakery — Order #${orderNumber}</h2>
           <p><strong>Method:</strong> ${orderMethod}</p>
           <p><strong>Customer:</strong> ${customer.name} (${customer.phone})</p>
+            <div style="font-family: sans-serif; max-width: 520px; padding: 20px; border: 2px solid #1e6f69; border-radius: 10px;">
+          <h2 style="color: #ff694f; margin-top: 0;">Atomic Bakery — Order #${orderNumber}</h2>
+          <p><strong>Method:</strong> ${orderMethod === 'pickup' ? '🖱 Click & Collect (15 mins)' : '🛵 Delivery'}</p>
+          <p><strong>Customer:</strong> ${customer.name} (<a href="tel:${customer.phone}">${customer.phone}</a>)</p>
+          ${customerActionHtml}
+          ${orderMethod === 'delivery' ? `<p><strong>Delivery Address:</strong> ${customer.address}</p>` : ''}
+          ${notes ? `<p><strong>Notes:</strong> ${notes}</p>` : ''}
+          <hr style="border: none; border-top: 1px dashed #ccc;">
+          <h3>Items Ordered:</h3>
+          <ul>${itemsHtml}</ul>
+          <hr style="border: none; border-top: 1px dashed #ccc;">
+          <p style="font-size: 18px;"><strong>Total: $${grandTotal} NZD</strong></p>
+        </div>
           ${orderMethod === 'delivery' ? `<p><strong>Address:</strong> ${customer.address}</p>` : ''}
           ${notes ? `<p><strong>Notes:</strong> ${notes}</p>` : ''}
           <ul>${itemsHtml}</ul>
