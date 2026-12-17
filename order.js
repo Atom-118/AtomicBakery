@@ -38,6 +38,16 @@ document.addEventListener('DOMContentLoaded', () => {
           image: 'https://www.theclevercarrot.com/wp-content/uploads/2013/12/sourdough-bread-round-1-of-1.jpg'
         },
         {
+	 {
+	  id: 'turkish-bread',
+	  name: 'Warm Turkish Bread',
+	  category: 'bakery',
+	  price: 7.50,
+	  badge: 'Fresh',
+	  desc: 'Soft, pillowy flatbread brushed with olive oil and topped with toasted sesame and nigella seeds.',
+	  image: 'turkish-bread.jpg' // Replace with your image URL or filename
+        },
+        {
           id: 'gingerbread-cheesecake',
           name: 'Gingerbread Cheesecake',
           category: 'desserts',
