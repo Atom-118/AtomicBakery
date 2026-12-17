@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Order</title>
+    <link rel="stylesheet" href="./style.css">
+    <script src="script.js" defer></script>
+    <script src="order.js" defer></script>
+    <script src="Order.js" defer></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Old+Standard+TT:ital,wght@0,400;0,700;1,400&family=Pangolin&family=Patrick+Hand&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/jpeg" href="Pizza.png">
+</head>
+<body>
+<header class="site-header">
+    <div id="js-marquee" style="width: 100%; overflow: hidden; background: #ff694f; color: #fff; padding: 12px 0; display: flex; cursor: pointer;">
+        <div id="js-track" style="display: flex; width: max-content; will-change: transform;">
+
+            <!-- Edit your blocks here ONLY -->
+            <div id="original-group" style="display: flex; gap: 3rem; padding-right: 3rem;">
+                <div class="maraquee">Order now on our website!</div>
+                <div class="maraquee">📦 Free delivery on orders over $30</div>
+                <div class="maraquee"><strong>New</strong> selection of desserts🍰</div>
+                <div class="maraquee">🖱️ Free Click & Collect</div>
+                <div class="maraquee">⏱️15 min in store!</div>
+                <div class="maraquee">New product! Triple Cheese Pizza!🍕</div>
+            </div>
+
+        </div>
+    </div>
+    </h4>
+    <h1>Atomic Bakery
+        <a href="index.html" class="btn">Home</a>
+        <a href="Order.html" class="btn">Order</a>
+        <a href="Menu.html" class="btn">Menu</a>
+        <a href="Recipes.html" class="btn">Recipes</a>
+    </h1>
+</header>
+<main class="order-page">
+    <!-- Page Header & Category Filters -->
+    <section class="order-header">
+        <div class="order-title-group">
+            <h1>Order Online</h1>
+            <p>Freshly baked to order — Free delivery on orders over $30!</p>
+        </div>
+
+        <!-- Cart Toggle Button -->
+        <button id="openCartBtn" class="cart-toggle-btn" aria-label="Open shopping cart">
+            🛒 Your Cart (<span id="cartCount">0</span>) — $<span id="cartTotalTop">0.00</span>
+        </button>
+    </section>
+
+    <!-- Category Filter Tabs -->
+    <div class="filter-tabs" role="tablist">
+        <button class="filter-btn active" data-category="all">All Items</button>
+        <button class="filter-btn" data-category="pizza">🍕 Pizza</button>
+        <button class="filter-btn" data-category="bakery">🍞 Bakery</button>
+        <button class="filter-btn" data-category="desserts">🍰 Desserts</button>
+    </div>
+
+    <!-- Product Card Grid (Populated via JS) -->
+    <section id="productGrid" class="product-grid" aria-live="polite"></section>
+</main>
+
+<!-- Slide-Out Cart Drawer -->
+<div id="cartOverlay" class="cart-overlay"></div>
+<aside id="cartDrawer" class="cart-drawer" aria-label="Shopping Cart">
+    <div class="cart-drawer-header">
+        <h2 id="drawerTitle">Your Order</h2>
+        <button id="closeCartBtn" class="close-cart-btn" aria-label="Close cart">&times;</button>
+    </div>
+
+    <!-- Free Delivery Progress Banner -->
+    <div id="deliveryBanner" class="delivery-banner">
+        Add $30.00 more for <strong>Free Delivery!</strong>
+    </div>
+
+    <!-- STEP 1: Cart Items View -->
+    <div id="cartStepView" class="drawer-step">
+        <div id="cartItemsContainer" class="cart-items">
+            <p class="empty-cart-msg">Your cart is empty. Pick something delicious!</p>
+        </div>
+
+        <div class="cart-drawer-footer">
+            <div class="cart-summary-row">
+                <span>Subtotal</span>
+                <span id="cartSubtotal">$0.00</span>
+            </div>
+            <div class="cart-summary-row">
+                <span>Delivery</span>
+                <span id="cartDelivery">$5.00</span>
+            </div>
+            <div class="cart-summary-row total-row">
+                <span>Total (NZD)</span>
+                <span id="cartGrandTotal">$0.00</span>
+            </div>
+            <button id="proceedCheckoutBtn" class="btn-checkout" disabled>Proceed to Checkout</button>
+        </div>
+    </div>
+
+    <!-- STEP 2: Checkout Details Form -->
+    <form id="checkoutFormView" class="drawer-step hidden">
+        <div class="checkout-scroll-area">
+            <!-- Pickup vs Delivery Toggle -->
+            <label class="field-label">Order Method</label>
+            <div class="method-toggle">
+                <button type="button" class="method-btn active" data-method="delivery">🛵 Delivery</button>
+                <button type="button" class="method-btn" data-method="pickup">🖱 Click &amp; Collect</button>
+            </div>
+
+            <div class="checkout-field">
+                <label for="custName">Full Name *</label>
+                <input type="text" id="custName" placeholder="e.g. Sam Taylor" required>
+            </div>
+
+            <div class="checkout-field">
+                <label for="custPhone">Mobile Number *</label>
+                <input type="tel" id="custPhone" placeholder="e.g. 021 123 4567" required>
+            </div>
+
+            <!-- Shown only when Delivery is selected -->
+            <div id="addressGroup" class="checkout-field">
+                <label for="custAddress">Auckland Delivery Address *</label>
+                <input type="text" id="custAddress" placeholder="Street address & suburb" required>
+            </div>
+
+            <!-- Shown only when Pickup is selected -->
+            <div id="pickupInfoBox" class="pickup-note hidden">
+                ⏱ Ready in <strong>15 minutes</strong> at 123 Bakery Lane, Auckland.
+            </div>
+
+            <div class="checkout-field">
+                <label for="custNotes">Baking / Delivery Notes (Optional)</label>
+                <textarea id="custNotes" rows="2" placeholder="Extra napkins, gate code, allergy note..."></textarea>
+            </div>
+        </div>
+
+        <div class="cart-drawer-footer">
+            <div class="cart-summary-row total-row">
+                <span>Amount Due</span>
+                <span id="checkoutFinalTotal">$0.00</span>
+            </div>
+            <div class="checkout-actions">
+                <button type="button" id="backToCartBtn" class="btn-secondary">← Back</button>
+                <button type="submit" class="btn-checkout">Confirm Order</button>
+            </div>
+        </div>
+    </form>
+
+    <!-- STEP 3: Order Confirmation Receipt -->
+    <div id="confirmationView" class="drawer-step hidden">
+        <div class="confirmation-body">
+            <div class="confirm-icon">🎉</div>
+            <h3>Order Confirmed!</h3>
+            <p id="confirmSummaryText"></p>
+            <div id="receiptBox" class="receipt-box"></div>
+            <button type="button" id="doneOrderBtn" class="btn-checkout">Back to Menu</button>
+        </div>
+    </div>
+</aside>
+<footer class="site-footer">
+    <div class="footer-container">
+        <!-- Column 1: Brand & Copyright -->
+        <div class="footer-col">
+            <h3 class="footer-brand">Atomic Bakery</h3>
+            <p>Fresh pizza, hearty mains &amp; handcrafted desserts made daily at an affordable price.</p>
+            <p class="copyright">&copy; 2026 Atomic Bakery — Artem Kulediamov</p>
+        </div>
+
+        <!-- Column 2: Opening Hours -->
+        <div class="footer-col">
+            <h4>Opening Hours</h4>
+            <ul class="footer-list">
+                <li><strong>Mon – Thu:</strong> 10:00 AM – 8:30 PM</li>
+                <li><strong>Fri – Sat:</strong> 10:00 AM – 10:00 PM</li>
+                <li><strong>Sunday:</strong> 11:00 AM – 8:00 PM</li>
+            </ul>
+        </div>
+
+        <!-- Column 3: Contact & Location -->
+        <div class="footer-col">
+            <h4>Contact Us</h4>
+            <ul class="footer-list">
+                <li>📍 123 Bakery Lane, Auckland</li>
+                <li>📱 <a href="tel:090000000">09 000 0000</a></li>
+                <li>📧 <a href="mailto:artem.kulediamov@gmail.com">artem.kulediamov@gmail.com</a></li>
+            </ul>
+        </div>
+    </div>
+</footer>
+</body>
+</html>

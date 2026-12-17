@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Recipes</title>
+    <link rel="stylesheet" href="./style.css">
+    <script src="script.js" defer></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Old+Standard+TT:ital,wght@0,400;0,700;1,400&family=Pangolin&family=Patrick+Hand&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/jpeg" href="Pizza.png">
+</head>
+
+<body>
+<header class="site-header">
+    <div id="js-marquee" style="width: 100%; overflow: hidden; background: #ff694f; color: #fff; padding: 12px 0; display: flex; cursor: pointer;">
+        <div id="js-track" style="display: flex; width: max-content; will-change: transform;">
+
+            <!-- Edit your blocks here ONLY -->
+            <div id="original-group" style="display: flex; gap: 3rem; padding-right: 3rem;">
+                <div class="maraquee">Order now on our website!</div>
+                <div class="maraquee">📦 Free delivery on orders over $30</div>
+                <div class="maraquee"><strong>New</strong> selection of desserts🍰</div>
+                <div class="maraquee">🖱️ Free Click & Collect</div>
+                <div class="maraquee">⏱️15 min in store!</div>
+                <div class="maraquee">New product! Triple Cheese Pizza!🍕</div>
+            </div>
+
+        </div>
+    </div>
+    </h4>
+    <h1>Atomic Bakery
+        <a href="index.html" class="btn">Home</a>
+        <a href="Order.html" class="btn">Order</a>
+        <a href="Menu.html" class="btn">Menu</a>
+        <a href="Recipes.html" class="btn">Recipes</a>
+    </h1>
+</header>
+<div class="slideshow-container">
+    <a href="Pizza Dough.html">
+    <div class="slide fade">
+        <img src="https://sallysbakingaddiction.com/wp-content/uploads/2019/01/pizza-dough-recipe-for-beginners.jpg" alt="Pizza Margarita">
+        <div class="caption">Pizza Dough</div>
+    </div></a>
+    <div class="slide fade">
+        <img src="https://www.foodandwine.com/thmb/7BpSJWDh1s-2M2ooRPHoy07apq4=/1500x0/filters:no_upscale():max_bytes(150000):strip_icc()/mozzarella-pizza-margherita-FT-RECIPE0621-11fa41ceb1a5465d9036a23da87dd3d4.jpg" alt="Pizza Margarita">
+        <div class="caption">Pizza Margarita</div>
+    </div>
+    <div class="slide fade">
+        <img src="https://www.liveeatlearn.com/wp-content/uploads/2025/09/Veggie-Pizza-12.jpg" alt="Vegetarian Pizza">
+        <div class="caption">Vegetarian Pizza</div>
+    </div>
+    <div class="slide fade">
+        <img src="https://kitchenatics.com/wp-content/uploads/2020/09/Cheese-pizza-1.jpg" alt="Cheese Pizza">
+        <div class="caption">Cheese pizza</div>
+    </div>
+
+    <!-- Navigation Arrows -->
+    <button class="prev" onclick="changeSlide(-1)">&#10094;</button>
+    <button class="next" onclick="changeSlide(1)">&#10095;</button>
+</div>
+<div class="dots">
+    <span class="dot" onclick="goToSlide(0)"></span>
+    <span class="dot" onclick="goToSlide(1)"></span>
+    <span class="dot" onclick="goToSlide(2)"></span>
+</div>
+<main id="app"></main>
+<dialog id="loginModal">
+    <h2 style="margin-top: 0;">Private Access</h2>
+    <p id="errorMsg" class="error-msg">Invalid credentials. Access denied.</p>
+
+    <form id="loginForm">
+        <div class="form-group">
+            <label for="username">Username</label>
+            <input type="text" id="username" autocomplete="username" required>
+        </div>
+
+        <div class="form-group">
+            <label for="password">Password</label>
+            <input type="password" id="password" autocomplete="current-password" required>
+        </div>
+
+        <button type="submit" id="submitBtn" class="submit-btn">Unlock</button>
+    </form>
+    <footer class="site-footer">
+        <div class="footer-container">
+            <!-- Column 1: Brand & Copyright -->
+            <div class="footer-col">
+                <h3 class="footer-brand">Atomic Bakery</h3>
+                <p>Fresh pizza, hearty mains &amp; handcrafted desserts made daily at an affordable price.</p>
+                <p class="copyright">&copy; 2026 Atomic Bakery — Artem Kulediamov</p>
+            </div>
+
+            <!-- Column 2: Opening Hours -->
+            <div class="footer-col">
+                <h4>Opening Hours</h4>
+                <ul class="footer-list">
+                    <li><strong>Mon – Thu:</strong> 10:00 AM – 8:30 PM</li>
+                    <li><strong>Fri – Sat:</strong> 10:00 AM – 10:00 PM</li>
+                    <li><strong>Sunday:</strong> 11:00 AM – 8:00 PM</li>
+                </ul>
+            </div>
+
+            <!-- Column 3: Contact & Location -->
+            <div class="footer-col">
+                <h4>Contact Us</h4>
+                <ul class="footer-list">
+                    <li>📍 123 Bakery Lane, Auckland</li>
+                    <li>📱 <a href="tel:090000000">09 000 0000</a></li>
+                    <li>📧 <a href="mailto:artem.kulediamov@gmail.com">artem.kulediamov@gmail.com</a></li>
+                </ul>
+            </div>
+        </div>
+    </footer>
+</dialog>
+</body>
+</html>

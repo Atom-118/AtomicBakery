@@ -1,0 +1,890 @@
+html {
+h1 {
+  font-family: "Pangolin", cursive;
+  font-weight: 400;
+  font-style: normal;
+  color: #ff694f;
+  background: #f8eee2;
+  margin: 0;
+  font-size: 75px;
+}
+h2 {
+  font-family: "Old Standard TT", serif;
+  font-weight: 400;
+  font-style: normal;
+  color: #1e6f69;
+  background: #f8eee2;
+  margin: 0;
+  font-size: 50px;
+}
+h4 {
+font-family: "Patrick Hand", cursive;
+font-weight: 400;
+font-style: normal;
+color: #f8eee2;
+background: #1e6f69;
+margin: 0;
+font-size: 20px;
+}
+header {
+      position: sticky;
+      top: 0;
+      background-color: #333; /* Prevents text from showing through behind it */
+      color: white;
+      z-index: 1000; /* Keeps the header above other page elements */
+    }
+footer {
+  font-family: "Pangolin", cursive;
+  font-weight: 400;
+  font-style: normal;
+        bottom: 0;
+        background-color: #333; /* Prevents text from showing through behind it */
+        color: white;
+        z-index: 1000; /* Keeps the header above other page elements */
+      }
+body {
+font-family: "Patrick Hand", cursive;
+font-weight: 400;
+font-style: normal;
+color: #1e6f69;
+background: #f8eee2;
+margin: 0;
+font-size: 30px;
+}
+
+.btn {
+        /* Reset & Typography */
+        appearance: none;
+        border: none;
+        background-color: #1e6f69;
+        color: #f8eee2;
+        font-family: "Pangolin", cursive;
+          font-weight: 400;
+        font-size: 1rem;
+        text-decoration: none;
+
+        /* Spacing & Shape */
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+    padding: 0.75rem 1.5rem;
+    border-radius: 0.5rem;
+
+        /* Interactivity */
+        cursor: pointer;
+        transition: background-color 0.2s ease, transform 0.1s ease;
+      }
+.btn:hover {
+        background-color: #ff694f;
+
+      }
+
+.maraquee {
+      background: #1e6f69;
+      padding: 8px 16px;
+      border-radius: 6px;
+      white-space: nowrap;
+      color: #f8eee2;
+      font-family: "Patrick Hand", cursive;
+      font-weight: 400;
+      font-style: normal;
+      }
+
+* {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      }
+.slideshow-container {
+            max-width: 800px;
+            position: relative;
+            margin: 40px auto;
+            overflow: hidden;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+          }
+.slide {
+display: none;
+width: 100%;
+}
+.slide img {
+width: 100%;
+height: 450px;
+object-fit: cover;
+display: block;
+}
+.prev, .next {
+cursor: pointer;
+position: absolute;
+top: 50%;
+transform: translateY(-50%);
+padding: 16px;
+color: white;
+font-weight: bold;
+font-size: 20px;
+background-color: rgba(0, 0, 0, 0.4);
+border: none;
+user-select: none;
+transition: background-color 0.3s;
+}
+.next { right: 0; border-radius: 4px 0 0 4px; }
+.prev { left: 0; border-radius: 0 4px 4px 0; }
+.caption {
+color: #fff;
+font-family: "Patrick Hand", cursive;
+font-weight: 400;
+font-style: normal;
+font-size: 16px;
+padding: 12px;
+position: absolute;
+bottom: 0;
+width: 100%;
+text-align: center;
+background: rgba(0, 0, 0, 0.5);
+}
+.dots {
+text-align: center;
+margin-top: 0px;
+}
+.dot {
+cursor: pointer;
+height: 12px;
+width: 12px;
+margin: 0 4px;
+background-color: #bbb;
+border-radius: 50%;
+display: inline-block;
+transition: background-color 0.3s;
+}
+.active, .dot:hover { background-color: #333; }
+.fade {animation: fadeEffect 0.6s ease-in-out;}
+@keyframes fadeEffect {
+from { opacity: 0.4; }
+to { opacity: 1; }
+}
+ .custom-list {
+    list-style: none;           /* Removes default numbers */
+    counter-reset: my-counter;  /* Initializes a custom counter */
+  }
+
+  .custom-list li {
+    counter-increment: my-counter; /* Counts up by 1 per item */
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+  }
+
+  .custom-list li::before {
+    content: counter(my-counter);  /* Displays the number */
+    background-color: #ff694f;
+    color: #ffffff;
+    font-weight: bold;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;            /* Makes it a circle */
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    margin-right: 12px;            /* Space between number and text */
+    flex-shrink: 0;                /* Prevents circle from squishing on long text */
+}
+.recipe-ingredients {
+    font-family: "Patrick Hand", cursive;
+    font-weight: 400;
+    font-style: normal;
+    color: #1e293b;
+  }
+
+  .recipe-ingredients h3 {
+    margin-bottom: 12px;
+    font-size: 1.25rem;
+  }
+
+  .ingredient-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+
+  .ingredient-item {
+    display: flex;
+    align-items: flex-start; /* Keeps box aligned to the top line if text wraps */
+    gap: 12px;
+    padding: 10px 8px;
+    border-bottom: 1px solid #f1f5f9;
+    cursor: pointer;
+    line-height: 1.4;
+    transition: color 0.2s ease, opacity 0.2s ease;
+    user-select: none; /* Prevents accidental text highlighting while tapping */
+  }
+
+  .ingredient-item:hover {
+    background-color: #f8fafc;
+    border-radius: 6px;
+  }
+
+  /* Custom Checkbox */
+  .ingredient-item input[type="checkbox"] {
+    appearance: none;
+    -webkit-appearance: none;
+    flex-shrink: 0; /* Prevents box from squishing on long ingredient lines */
+    width: 22px;
+    height: 22px;
+    margin-top: 1px;
+    border: 2px solid #cbd5e1;
+    border-radius: 6px;
+    background-color: #ffffff;
+    display: grid;
+    place-content: center;
+    cursor: pointer;
+    transition: background-color 0.2s, border-color 0.2s;
+  }
+
+  /* Checkmark Icon */
+  .ingredient-item input[type="checkbox"]::before {
+    content: "";
+    width: 12px;
+    height: 12px;
+    transform: scale(0);
+    transition: transform 0.15s ease-in-out;
+    background-color: #ffffff;
+    clip-path: polygon(14% 44%, 0 65%, 50% 100%, 100% 16%, 80% 0%, 43% 62%);
+  }
+
+  /* Checked Box Color (Warm Terracotta/Orange) */
+  .ingredient-item input[type="checkbox"]:checked {
+    background-color: #ea580c;
+    border-color: #ea580c;
+  }
+
+  .ingredient-item input[type="checkbox"]:checked::before {
+    transform: scale(1);
+  }
+
+  /* Strikethrough & Fade Text When Checked */
+  .ingredient-item:has(input:checked) span {
+    text-decoration: line-through;
+    color: #94a3b8;
+  }
+
+  /* Keyboard Focus Ring */
+  .ingredient-item input[type="checkbox"]:focus-visible {
+    outline: 2px solid #ea580c;
+    outline-offset: 2px;
+  }
+  dialog {
+        border: none;
+        border-radius: 10px;
+        padding: 2rem;
+        width: 100%;
+        max-width: 340px;
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
+      }
+
+      dialog::backdrop {
+        backdrop-filter: blur(30px);
+      }
+
+      .form-group { margin-bottom: 1rem; }
+      label { display: block; margin-bottom: 0.4rem; font-weight: 600; font-size: 0.9rem; }
+      input { width: 100%; padding: 0.6rem; border: 1px solid #ccc; border-radius: 5px; box-sizing: border-box; }
+
+      .submit-btn {
+        width: 100%;
+        padding: 0.75rem;
+        background-color: #1e6f69;
+        color: white;
+        border: none;
+        border-radius: 5px;
+        font-weight: bold;
+        cursor: pointer;
+      }
+
+      .submit-btn:disabled {
+        background-color: #ff694f;
+        cursor: not-allowed;
+      }
+
+      .error-msg {
+        color: #dc2626;
+        font-size: 0.85rem;
+        margin-bottom: 1rem;
+        display: none;
+      }
+
+      .secret-box {
+        margin-top: 1rem;
+        padding: 1rem;
+        background: #f1f5f9;
+        border-left: 4px solid #0066cc;
+        border-radius: 4px;
+      }
+.glass-card {
+  background: rgba(255, 255, 255, 0.2); /* Required transparency */
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px); /* Safari support */
+  border-radius: 12px;
+  padding: 24px;
+  color: white;
+}
+.site-footer {
+  background-color: #1e6f69;
+  color: #f8eee2;
+  font-family: "Patrick Hand", cursive;
+  font-size: 1.2rem;
+  margin-top: 60px;
+  padding: 40px 24px 24px;
+}
+
+.footer-container {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 32px;
+}
+
+.footer-brand {
+  font-family: "Pangolin", cursive;
+  font-size: 2rem;
+  color: #ff694f;
+  margin-bottom: 8px;
+}
+
+.footer-col h4 {
+  font-family: "Pangolin", cursive;
+  font-size: 1.4rem;
+  color: #ff694f;
+  background: transparent;
+  margin-bottom: 12px;
+}
+
+.footer-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  line-height: 1.7;
+}
+
+.footer-list a {
+  color: #f8eee2;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.footer-list a:hover {
+  color: #ff694f;
+}
+
+.copyright {
+  margin-top: 16px;
+  font-size: 1rem;
+  opacity: 0.8;
+}
+
+/* === MOBILE ADJUSTMENTS === */
+@media (max-width: 650px) {
+  .nav-container {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+
+  .main-nav {
+    justify-content: center;
+  }
+}
+.order-page {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 32px 24px;
+}
+
+.order-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.order-title-group h1 {
+  font-family: "Pangolin", cursive;
+  font-size: clamp(2.4rem, 5vw, 3.5rem);
+  color: #ff694f;
+  margin-bottom: 4px;
+}
+
+.order-title-group p {
+  font-family: "Patrick Hand", cursive;
+  font-size: 1.35rem;
+  color: #1e6f69;
+}
+
+.cart-toggle-btn {
+  background-color: #1e6f69;
+  color: #f8eee2;
+  font-family: "Pangolin", cursive;
+  font-size: 1.15rem;
+  border: none;
+  padding: 12px 20px;
+  border-radius: 10px;
+  cursor: pointer;
+  box-shadow: 0 4px 10px rgba(30, 111, 105, 0.2);
+  transition: background-color 0.2s, transform 0.1s;
+}
+
+.cart-toggle-btn:hover {
+  background-color: #ff694f;
+  transform: translateY(-2px);
+}
+
+/* === CATEGORY TABS === */
+.filter-tabs {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 28px;
+}
+
+.filter-btn {
+  font-family: "Pangolin", cursive;
+  font-size: 1.1rem;
+  padding: 8px 18px;
+  border: 2px solid #1e6f69;
+  background-color: transparent;
+  color: #1e6f69;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.filter-btn:hover,
+.filter-btn.active {
+  background-color: #1e6f69;
+  color: #f8eee2;
+}
+
+/* === PRODUCT CARD GRID === */
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+  gap: 24px;
+}
+
+.product-card {
+  background-color: #ffffff;
+  border: 2px solid rgba(30, 111, 105, 0.15);
+  border-radius: 14px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.product-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 20px rgba(30, 111, 105, 0.15);
+}
+
+.product-img-wrap {
+  position: relative;
+  height: 200px;
+  background-color: #efe2d1;
+}
+
+.product-img-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.product-badge {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  background-color: #ff694f;
+  color: #f8eee2;
+  font-family: "Pangolin", cursive;
+  font-size: 0.9rem;
+  padding: 4px 10px;
+  border-radius: 6px;
+}
+
+.product-body {
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+}
+
+.product-title-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.product-title {
+  font-family: "Pangolin", cursive;
+  font-size: 1.45rem;
+  color: #1e6f69;
+}
+
+.product-price {
+  font-family: "Pangolin", cursive;
+  font-size: 1.35rem;
+  color: #ff694f;
+  font-weight: bold;
+}
+
+.product-desc {
+  font-family: "Patrick Hand", cursive;
+  font-size: 1.15rem;
+  color: #475569;
+  line-height: 1.35;
+  margin-bottom: 18px;
+  flex-grow: 1;
+}
+
+.btn-add-cart {
+  width: 100%;
+  background-color: #1e6f69;
+  color: #f8eee2;
+  font-family: "Pangolin", cursive;
+  font-size: 1.15rem;
+  border: none;
+  padding: 11px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.btn-add-cart:hover {
+  background-color: #ff694f;
+}
+
+.btn-add-cart.added {
+  background-color: #15803d;
+}
+
+/* === SLIDE-OUT CART DRAWER === */
+.cart-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.45);
+  z-index: 1100;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s ease;
+}
+
+.cart-overlay.open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.cart-drawer {
+  position: fixed;
+  top: 0;
+  right: 0;
+  width: 100%;
+  max-width: 400px;
+  height: 100dvh;
+  background-color: #f8eee2;
+  z-index: 1200;
+  display: flex;
+  flex-direction: column;
+  transform: translateX(100%);
+  transition: transform 0.3s ease;
+  box-shadow: -6px 0 24px rgba(0, 0, 0, 0.2);
+}
+
+.cart-drawer.open {
+  transform: translateX(0);
+}
+
+.cart-drawer-header {
+  background-color: #1e6f69;
+  color: #f8eee2;
+  padding: 18px 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.cart-drawer-header h2 {
+  font-family: "Pangolin", cursive;
+  font-size: 1.75rem;
+  color: #f8eee2;
+  background: transparent;
+}
+
+.close-cart-btn {
+  background: none;
+  border: none;
+  color: #f8eee2;
+  font-size: 2rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.delivery-banner {
+  background-color: #ff694f;
+  color: #f8eee2;
+  font-family: "Patrick Hand", cursive;
+  font-size: 1.15rem;
+  text-align: center;
+  padding: 8px 12px;
+}
+
+.cart-items {
+  flex-grow: 1;
+  overflow-y: auto;
+  padding: 16px 20px;
+}
+
+.empty-cart-msg {
+  text-align: center;
+  color: #64748b;
+  font-size: 1.25rem;
+  margin-top: 40px;
+}
+
+.cart-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  background: #ffffff;
+  padding: 12px;
+  border-radius: 10px;
+  margin-bottom: 12px;
+  border: 1px solid rgba(30, 111, 105, 0.15);
+}
+
+.cart-item-info h4 {
+  font-family: "Pangolin", cursive;
+  font-size: 1.15rem;
+  color: #1e6f69;
+  background: transparent;
+}
+
+.cart-item-info span {
+  font-size: 1.05rem;
+  color: #ff694f;
+}
+
+.qty-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.qty-btn {
+  width: 28px;
+  height: 28px;
+  border-radius: 6px;
+  border: 1px solid #1e6f69;
+  background: #f8eee2;
+  color: #1e6f69;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.qty-btn:hover {
+  background: #1e6f69;
+  color: #f8eee2;
+}
+
+.cart-drawer-footer {
+  padding: 18px 20px;
+  background: #ffffff;
+  border-top: 2px solid rgba(30, 111, 105, 0.15);
+}
+
+.cart-summary-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 1.2rem;
+  margin-bottom: 6px;
+}
+
+.total-row {
+  font-family: "Pangolin", cursive;
+  font-size: 1.45rem;
+  color: #ff694f;
+  border-top: 1px dashed #cbd5e1;
+  padding-top: 8px;
+  margin-top: 8px;
+}
+
+.btn-checkout {
+  width: 100%;
+  margin-top: 14px;
+  background-color: #ff694f;
+  color: #f8eee2;
+  font-family: "Pangolin", cursive;
+  font-size: 1.3rem;
+  border: none;
+  padding: 12px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.btn-checkout:hover:not(:disabled) {
+  background-color: #1e6f69;
+}
+
+.btn-checkout:disabled {
+  background-color: #cbd5e1;
+  cursor: not-allowed;
+}
+.drawer-step {
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+  overflow: hidden;
+}
+
+.drawer-step.hidden {
+  display: none;
+}
+
+.checkout-scroll-area {
+  flex-grow: 1;
+  overflow-y: auto;
+  padding: 18px 20px;
+}
+
+.method-toggle {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.method-btn {
+  flex: 1;
+  padding: 10px;
+  font-family: "Pangolin", cursive;
+  font-size: 1.05rem;
+  border: 2px solid #1e6f69;
+  background-color: #ffffff;
+  color: #1e6f69;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.method-btn.active {
+  background-color: #1e6f69;
+  color: #f8eee2;
+}
+
+.checkout-field {
+  margin-bottom: 14px;
+}
+
+.checkout-field label,
+.field-label {
+  display: block;
+  font-family: "Pangolin", cursive;
+  font-size: 1.05rem;
+  color: #1e6f69;
+  margin-bottom: 4px;
+}
+
+.checkout-field input,
+.checkout-field textarea {
+  width: 100%;
+  padding: 10px 12px;
+  font-family: "Patrick Hand", cursive;
+  font-size: 1.15rem;
+  color: #1e293b;
+  background-color: #ffffff;
+  border: 2px solid rgba(30, 111, 105, 0.25);
+  border-radius: 8px;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.checkout-field input:focus,
+.checkout-field textarea:focus {
+  border-color: #ff694f;
+}
+
+.pickup-note {
+  background-color: rgba(30, 111, 105, 0.12);
+  color: #1e6f69;
+  padding: 10px 12px;
+  border-radius: 8px;
+  font-size: 1.1rem;
+  margin-bottom: 14px;
+}
+
+.pickup-note.hidden {
+  display: none;
+}
+
+.checkout-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.checkout-actions .btn-checkout {
+  margin-top: 0;
+  flex: 2;
+}
+
+.btn-secondary {
+  flex: 1;
+  background-color: transparent;
+  color: #1e6f69;
+  border: 2px solid #1e6f69;
+  font-family: "Pangolin", cursive;
+  font-size: 1.15rem;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.btn-secondary:hover {
+  background-color: rgba(30, 111, 105, 0.1);
+}
+
+/* === CONFIRMATION RECEIPT === */
+.confirmation-body {
+  padding: 28px 20px;
+  text-align: center;
+  overflow-y: auto;
+  flex-grow: 1;
+}
+
+.confirm-icon {
+  font-size: 3rem;
+  margin-bottom: 8px;
+}
+
+.confirmation-body h3 {
+  font-family: "Pangolin", cursive;
+  font-size: 1.9rem;
+  color: #1e6f69;
+  margin-bottom: 8px;
+}
+
+.receipt-box {
+  background-color: #ffffff;
+  border: 2px dashed rgba(30, 111, 105, 0.3);
+  border-radius: 10px;
+  padding: 14px;
+  margin: 18px 0;
+  text-align: left;
+  font-size: 1.1rem;
+  line-height: 1.5;
+}
