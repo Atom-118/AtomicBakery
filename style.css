@@ -887,4 +887,297 @@ to { opacity: 1; }
   text-align: left;
   font-size: 1.1rem;
   line-height: 1.5;
+}/* === MENU PAGE LAYOUT === */
+html {
+  scroll-behavior: smooth;
+}
+
+.menu-page {
+  max-width: 1050px;
+  margin: 0 auto;
+  padding: 36px 24px 60px;
+}
+
+.menu-hero {
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+.menu-hero h1 {
+  font-family: "Pangolin", cursive;
+  font-size: clamp(2.5rem, 5vw, 3.8rem);
+  color: #ff694f;
+  margin-bottom: 8px;
+}
+
+.menu-hero p {
+  font-family: "Patrick Hand", cursive;
+  font-size: 1.4rem;
+  color: #1e6f69;
+  max-width: 650px;
+  margin: 0 auto 24px;
+}
+
+.menu-jump-nav {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.jump-pill {
+  font-family: "Pangolin", cursive;
+  font-size: 1.1rem;
+  color: #1e6f69;
+  background-color: #ffffff;
+  border: 2px solid #1e6f69;
+  padding: 8px 18px;
+  border-radius: 999px;
+  text-decoration: none;
+  transition: all 0.2s ease;
+}
+
+.jump-pill:hover {
+  background-color: #1e6f69;
+  color: #f8eee2;
+  transform: translateY(-2px);
+}
+
+/* === MENU SECTIONS & CARDS === */
+.menu-section {
+  background-color: #ffffff;
+  border: 2px solid rgba(30, 111, 105, 0.15);
+  border-radius: 16px;
+  padding: 28px;
+  margin-bottom: 32px;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.05);
+  scroll-margin-top: 120px; /* Prevents sticky header from overlapping on jump */
+}
+
+.section-header-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  border-bottom: 2px solid #1e6f69;
+  padding-bottom: 12px;
+  margin-bottom: 20px;
+  gap: 16px;
+}
+
+.section-header-row h2 {
+  font-family: "Pangolin", cursive;
+  font-size: clamp(1.6rem, 3vw, 2.2rem);
+  color: #1e6f69;
+  background: transparent;
+}
+
+.size-column-labels {
+  display: flex;
+  gap: 24px;
+  font-family: "Pangolin", cursive;
+  font-size: 1.05rem;
+  color: #ff694f;
+  padding-right: 6px;
+}
+
+.size-column-labels span {
+  min-width: 78px;
+  text-align: right;
+}
+
+/* === MENU ITEM ROWS === */
+.menu-item-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 20px;
+  padding: 16px 0;
+  border-bottom: 1px dashed rgba(30, 111, 105, 0.25);
+}
+
+.menu-item-row:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.menu-item-title-line {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 4px;
+}
+
+.menu-item-title-line h3 {
+  font-family: "Pangolin", cursive;
+  font-size: 1.45rem;
+  color: #1e6f69;
+}
+
+.menu-item-details p {
+  font-family: "Patrick Hand", cursive;
+  font-size: 1.2rem;
+  color: #475569;
+  line-height: 1.4;
+  max-width: 620px;
+}
+
+.menu-badge {
+  background-color: #ff694f;
+  color: #f8eee2;
+  font-family: "Pangolin", cursive;
+  font-size: 0.85rem;
+  padding: 2px 9px;
+  border-radius: 6px;
+}
+
+.diet-tag {
+  font-family: "Pangolin", cursive;
+  font-size: 0.8rem;
+  font-weight: bold;
+  padding: 2px 7px;
+  border-radius: 999px;
+}
+
+.tag-v {
+  background-color: rgba(30, 111, 105, 0.14);
+  color: #1e6f69;
+}
+
+.tag-vg {
+  background-color: #dcfce7;
+  color: #15803d;
+}
+
+/* === PRICE COLUMNS === */
+.menu-item-prices {
+  display: flex;
+  gap: 24px;
+  flex-shrink: 0;
+}
+
+.price-cell {
+  font-family: "Pangolin", cursive;
+  font-size: 1.35rem;
+  color: #ff694f;
+  min-width: 78px;
+  text-align: right;
+}
+
+.mobile-size {
+  display: none;
+  font-size: 1rem;
+  color: #1e6f69;
+}
+
+/* === TWO-COLUMN GRID & DIETARY CARD === */
+.menu-two-col {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 28px;
+}
+
+.menu-two-col .menu-section {
+  margin-bottom: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.dietary-legend {
+  margin-top: 28px;
+  padding: 16px;
+  background-color: #f8eee2;
+  border-radius: 10px;
+  font-size: 1.1rem;
+}
+
+.dietary-legend h4 {
+  font-family: "Pangolin", cursive;
+  font-size: 1.2rem;
+  color: #1e6f69;
+  background: transparent;
+  margin-bottom: 6px;
+}
+
+.allergy-note {
+  font-size: 1rem;
+  color: #64748b;
+  margin-top: 4px;
+}
+
+/* === BOTTOM CTA BANNER === */
+.menu-cta-banner {
+  margin-top: 36px;
+  background-color: #1e6f69;
+  color: #f8eee2;
+  border-radius: 16px;
+  padding: 28px 32px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+.menu-cta-banner h2 {
+  font-family: "Pangolin", cursive;
+  font-size: 2rem;
+  color: #ff694f;
+  background: transparent;
+  margin-bottom: 4px;
+}
+
+.menu-cta-banner p {
+  font-size: 1.25rem;
+}
+
+.btn-order-large {
+  background-color: #ff694f;
+  color: #f8eee2;
+  font-family: "Pangolin", cursive;
+  font-size: 1.25rem;
+  padding: 14px 28px;
+  border-radius: 10px;
+  text-decoration: none;
+  transition: transform 0.15s ease, background-color 0.2s ease;
+}
+
+.btn-order-large:hover {
+  background-color: #f8eee2;
+  color: #1e6f69;
+  transform: translateY(-2px);
+}
+
+/* === MOBILE RESPONSIVENESS === */
+@media (max-width: 650px) {
+  .size-column-labels {
+    display: none;
+  }
+
+  .menu-item-row {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .menu-item-prices {
+    width: 100%;
+    justify-content: flex-start;
+    gap: 16px;
+  }
+
+  .price-cell {
+    text-align: left;
+    min-width: auto;
+  }
+
+  .mobile-size {
+    display: inline;
+  }
+
+  .menu-cta-banner {
+    text-align: center;
+    justify-content: center;
+  }
+}
 }
