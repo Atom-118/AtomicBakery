@@ -73,7 +73,7 @@ const RESEND_ENDPOINT = 'https://api.' + 'resend.com' + '/emails';
         },
         body: JSON.stringify({
           from: 'Atomic Bakery <onboarding@resend.dev>',
-          to: ['<anything>@uuziloirka.resend.app'],
+          to: ['artem.kulediamov@gmail.com'],
           subject: `🍕 New Order #${orderNumber} (${orderMethod.toUpperCase()}) — $${grandTotal} NZD`,
           html: `
             <div style="font-family: sans-serif; max-width: 500px; padding: 20px; border: 2px solid #1e6f69; border-radius: 10px;">
