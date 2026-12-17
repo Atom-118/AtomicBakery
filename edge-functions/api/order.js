@@ -19,18 +19,20 @@ export async function onRequestPost(context) {
       );
     }
 
-    const CATALOG = {
-      'margherita-8in': 13.00,
-      'margherita-12in': 16.50,
-      'vegetarian-8in': 14.50,
-      'vegetarian-12in': 18.00,
-      'cheese-pizza-8in': 14.00,
-      'cheese-pizza-12in': 17.50,
-      'sourdough': 9.00,
-      'gingerbread-cheesecake': 10.50,
-      'Gingerbread tiramisu': 9.50,
-      'cookies': 6.50
-    };
+const CATALOG = {
+  'margherita-8in': 13.00,
+  'margherita-12in': 16.50,
+  'vegetarian-8in': 14.50,
+  'vegetarian-12in': 18.00,
+  'cheese-pizza-8in': 14.00,
+  'cheese-pizza-12in': 17.50,
+  'sourdough': 9.00,
+  'turkish-bread': 7.50,
+  'gingerbread-cheesecake': 10.50,
+  'Gingerbread tiramisu': 9.50,
+  'cookies': 6.50
+};
+
 
     let verifiedSubtotal = 0;
     const verifiedItems = [];
