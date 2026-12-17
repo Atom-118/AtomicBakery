@@ -65,7 +65,7 @@ export async function onRequestPost(context) {
         .map(i => `<li><strong>${i.qty}x ${i.name}</strong> — $${i.lineTotal}</li>`)
         .join('');
 
-      const resendRes = await fetch('https://resend.com', {
+      const resendRes = await fetch('https://resend.com/emails', {
         method: 'POST',
         headers: {
           'Authorization': `Bearer ${env.RESEND_API_KEY}`,
