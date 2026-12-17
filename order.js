@@ -341,6 +341,23 @@ document.addEventListener('DOMContentLoaded', () => {
 let isSubmitting = false;
       // Submit Order & Show Receipt
       checkoutFormView.addEventListener('submit', async (e) => {
+		  const name = document.getElementById('custName').value.trim();
+		const phone = document.getElementById('custPhone').value.trim();
+		const email = document.getElementById('custEmail').value.trim(); // <-- Add this
+		const address = custAddressInput.value.trim();
+		const notes = document.getElementById('custNotes').value.trim();
+		
+		// Inside fetch('/api/order', { ... }):
+		body: JSON.stringify({
+		  orderMethod,
+		  customer: { name, phone, email, address }, // <-- Include email here
+		  notes,
+		  items: cart.map(item => ({
+		    cartId: item.cartId,
+		    name: item.name,
+		    qty: item.qty
+		  }))
+		})
               e.preventDefault();
   if (isSubmitting) return; // Blocks duplicate submissions immediately!
   isSubmitting = true;
