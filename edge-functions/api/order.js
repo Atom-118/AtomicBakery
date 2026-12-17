@@ -140,15 +140,12 @@ const CATALOG = {
         'Authorization': `Bearer ${env.RESEND_API_KEY}`,
         'Content-Type': 'application/json'
       },
-      body: JSON.stringify({
-        from: 'Atomic Bakery <onboarding@resend.dev>',
-        to: ['artem.kulediamov@gmail.com'],
-        subject: `🍕 New Order #${orderNumber} (${orderMethod.toUpperCase()}) — $${grandTotal} NZD`,
-        html: `
-          <h2>Atomic Bakery — Order #${orderNumber}</h2>
-          <p><strong>Method:</strong> ${orderMethod}</p>
-          <p><strong>Customer:</strong> ${customer.name} (${customer.phone})</p>
-            <div style="font-family: sans-serif; max-width: 520px; padding: 20px; border: 2px solid #1e6f69; border-radius: 10px;">
+    const emailPayload = {
+      from: 'Atomic Bakery <onboarding@resend.dev>',
+      to: ['artem.kulediamov@gmail.com'],
+      subject: `🍕 New Order #${orderNumber} (${orderMethod.toUpperCase()}) — $${grandTotal} NZD`,
+      html: `
+        <div style="font-family: sans-serif; max-width: 520px; padding: 20px; border: 2px solid #1e6f69; border-radius: 10px;">
           <h2 style="color: #ff694f; margin-top: 0;">Atomic Bakery — Order #${orderNumber}</h2>
           <p><strong>Method:</strong> ${orderMethod === 'pickup' ? '🖱 Click & Collect (15 mins)' : '🛵 Delivery'}</p>
           <p><strong>Customer:</strong> ${customer.name} (<a href="tel:${customer.phone}">${customer.phone}</a>)</p>
@@ -161,13 +158,18 @@ const CATALOG = {
           <hr style="border: none; border-top: 1px dashed #ccc;">
           <p style="font-size: 18px;"><strong>Total: $${grandTotal} NZD</strong></p>
         </div>
-          ${orderMethod === 'delivery' ? `<p><strong>Address:</strong> ${customer.address}</p>` : ''}
-          ${notes ? `<p><strong>Notes:</strong> ${notes}</p>` : ''}
-          <ul>${itemsHtml}</ul>
-          <p><strong>Total: $${grandTotal} NZD</strong></p>
-        `
-      })
+      `
+    };
+
+    const resendRes = await fetch(resendUrl, {
+      method: 'POST',
+      headers: {
+        'Authorization': `Bearer ${env.RESEND_API_KEY}`,
+        'Content-Type': 'application/json'
+      },
+      body: JSON.stringify(emailPayload)
     });
+
 
     const resendData = await resendRes.json();
 
