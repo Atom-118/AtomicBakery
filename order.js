@@ -329,14 +329,16 @@ document.addEventListener('DOMContentLoaded', () => {
       backToCartBtn.addEventListener('click', () => {
         showDrawerStep('cart');
       });
-
+let isSubmitting = false;
       // Submit Order & Show Receipt
       checkoutFormView.addEventListener('submit', async (e) => {
-        e.preventDefault();
+              e.preventDefault();
+  if (isSubmitting) return; // Blocks duplicate submissions immediately!
+  isSubmitting = true;
 
-        const submitOrderBtn = checkoutFormView.querySelector('button[type="submit"]');
-        submitOrderBtn.disabled = true;
-        submitOrderBtn.textContent = 'Sending Order...';
+  const submitOrderBtn = checkoutFormView.querySelector('button[type="submit"]');
+  submitOrderBtn.disabled = true;
+  submitOrderBtn.textContent = 'Sending Order...';
 
         const name = document.getElementById('custName').value.trim();
         const phone = document.getElementById('custPhone').value.trim();
@@ -390,6 +392,9 @@ document.addEventListener('DOMContentLoaded', () => {
         } catch (err) {
           alert('Network error while sending order. Please check your connection.');
         } finally {
+              isSubmitting = false;
+    submitOrderBtn.disabled = false;
+    submitOrderBtn.textContent = 'Confirm Order';
           submitOrderBtn.disabled = false;
           submitOrderBtn.textContent = 'Confirm Order';
         }
