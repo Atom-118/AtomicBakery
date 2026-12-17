@@ -64,7 +64,7 @@ export async function onRequestPost(context) {
       const itemsHtml = verifiedItems
         .map(i => `<li><strong>${i.qty}x ${i.name}</strong> — $${i.lineTotal}</li>`)
         .join('');
-const RESEND_ENDPOINT = 'https://' + 'https://resend.com' + '/emails';
+const RESEND_ENDPOINT = 'https://api.' + 'resend.com' + '/emails';
       const resendRes = await fetch('RESEND_ENDPOINT', {
         method: 'POST',
         headers: {
