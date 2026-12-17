@@ -64,16 +64,16 @@ export async function onRequestPost(context) {
       const itemsHtml = verifiedItems
         .map(i => `<li><strong>${i.qty}x ${i.name}</strong> — $${i.lineTotal}</li>`)
         .join('');
-
-      const resendRes = await fetch('api.https://resend.com/emails', {
+const RESEND_ENDPOINT = 'https://' + 'https://resend.com' + '/emails';
+      const resendRes = await fetch('RESEND_ENDPOINT', {
         method: 'POST',
         headers: {
           'Authorization': `Bearer ${env.RESEND_API_KEY}`,
           'Content-Type': 'application/json'
         },
         body: JSON.stringify({
-          from: 'Atomic Bakery <anything>@uuziloirka.resend.app',
-          to: ['artem.kulediamov@gmail.com'],
+          from: 'Atomic Bakery <onboarding@resend.dev>',
+          to: ['<anything>@uuziloirka.resend.app'],
           subject: `🍕 New Order #${orderNumber} (${orderMethod.toUpperCase()}) — $${grandTotal} NZD`,
           html: `
             <div style="font-family: sans-serif; max-width: 500px; padding: 20px; border: 2px solid #1e6f69; border-radius: 10px;">
