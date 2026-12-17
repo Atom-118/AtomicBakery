@@ -1180,4 +1180,130 @@ html {
     justify-content: center;
   }
 }
+  /* === PRINT MENU STYLES === */
+.print-btn {
+  background-color: #ff694f;
+  color: #f8eee2;
+  border-color: #ff694f;
+  cursor: pointer;
+}
+
+.print-btn:hover {
+  background-color: #1e6f69;
+  border-color: #1e6f69;
+  color: #f8eee2;
+}
+
+.print-only-footer {
+  display: none;
+}
+
+@media print {
+  /* Hide web navigation, ticker, buttons, and web footer */
+  .site-header,
+  .menu-jump-nav,
+  .menu-cta-banner,
+  .site-footer,
+  dialog {
+    display: none !important;
+  }
+
+  /* Clean white background to save printer ink */
+  body,
+  .menu-page,
+  .menu-section,
+  .dietary-legend {
+    background: #ffffff !important;
+    color: #111827 !important;
+    box-shadow: none !important;
+  }
+
+  .menu-page {
+    max-width: 100%;
+    padding: 0;
+    margin: 0;
+  }
+
+  .menu-hero {
+    margin-bottom: 18px;
+    border-bottom: 2px solid #1e6f69;
+    padding-bottom: 10px;
+  }
+
+  .menu-hero h1 {
+    font-size: 28pt;
+    color: #ff694f !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .menu-hero p {
+    font-size: 12pt;
+    margin-bottom: 0;
+  }
+
+  /* Compact spacing so everything fits cleanly on 1 A4 sheet */
+  .menu-section {
+    border: 1.5px solid #1e6f69 !important;
+    padding: 14px 18px;
+    margin-bottom: 14px;
+    break-inside: avoid;
+  }
+
+  .section-header-row {
+    margin-bottom: 10px;
+    padding-bottom: 6px;
+  }
+
+  .section-header-row h2 {
+    font-size: 16pt;
+    color: #1e6f69 !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .menu-item-row {
+    padding: 8px 0;
+  }
+
+  .menu-item-title-line h3 {
+    font-size: 13pt;
+    color: #1e6f69 !important;
+  }
+
+  .menu-item-details p {
+    font-size: 10.5pt;
+    color: #374151 !important;
+  }
+
+  .price-cell {
+    font-size: 13pt;
+    color: #ff694f !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .menu-two-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+  }
+
+  .dietary-legend {
+    margin-top: 12px;
+    padding: 8px 10px;
+    border: 1px dashed #1e6f69;
+    font-size: 10pt;
+  }
+
+  .print-only-footer {
+    display: block;
+    text-align: center;
+    font-family: "Patrick Hand", cursive;
+    font-size: 11pt;
+    color: #1e6f69;
+    margin-top: 14px;
+  }
+}
+
 }
