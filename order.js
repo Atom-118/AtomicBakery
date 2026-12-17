@@ -341,11 +341,6 @@ document.addEventListener('DOMContentLoaded', () => {
 let isSubmitting = false;
       // Submit Order & Show Receipt
       checkoutFormView.addEventListener('submit', async (e) => {
-		  const name = document.getElementById('custName').value.trim();
-		const phone = document.getElementById('custPhone').value.trim();
-		const email = document.getElementById('custEmail').value.trim(); // <-- Add this
-		const address = custAddressInput.value.trim();
-		const notes = document.getElementById('custNotes').value.trim();
 		
 		// Inside fetch('/api/order', { ... }):
 		body: JSON.stringify({
