@@ -45,7 +45,7 @@ document.addEventListener('DOMContentLoaded', () => {
 	  price: 7.50,
 	  badge: 'Fresh',
 	  desc: 'Soft, pillowy flatbread brushed with olive oil and topped with toasted sesame and nigella seeds.',
-	  image: 'turkish-bread.jpg' // Replace with your image URL or filename
+	  image: 'https://cdn77-s3.lazycatkitchen.com/wp-content/uploads/2015/09/no-knead-turkish-bread-top-down-800x534.jpg'
         },
         {
           id: 'gingerbread-cheesecake',
