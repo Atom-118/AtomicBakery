@@ -5,9 +5,17 @@ export async function onRequestPost(context) {
     const body = await request.json();
     const { customer, orderMethod, items, notes } = body;
 
+    // 1. Validate customer info & cart items
     if (!customer?.name || !customer?.phone || !Array.isArray(items) || items.length === 0) {
       return new Response(
         JSON.stringify({ success: false, message: 'Missing customer details or cart items.' }),
+        { status: 400, headers: { 'Content-Type': 'application/json' } }
+      );
+    }
+
+    if (orderMethod === 'delivery' && !customer?.address) {
+      return new Response(
+        JSON.stringify({ success: false, message: 'Delivery address is required.' }),
         { status: 400, headers: { 'Content-Type': 'application/json' } }
       );
     }
@@ -19,20 +27,20 @@ export async function onRequestPost(context) {
       );
     }
 
-const CATALOG = {
-  'margherita-8in': 13.00,
-  'margherita-12in': 16.50,
-  'vegetarian-8in': 14.50,
-  'vegetarian-12in': 18.00,
-  'cheese-pizza-8in': 14.00,
-  'cheese-pizza-12in': 17.50,
-  'sourdough': 9.00,
-  'turkish-bread': 7.50,
-  'gingerbread-cheesecake': 10.50,
-  'Gingerbread tiramisu': 9.50,
-  'cookies': 6.50
-};
-
+    // 2. Server-side price catalog (must match cartId values in order.js)
+    const CATALOG = {
+      'margherita-8in': 13.00,
+      'margherita-12in': 16.50,
+      'vegetarian-8in': 14.50,
+      'vegetarian-12in': 18.00,
+      'cheese-pizza-8in': 14.00,
+      'cheese-pizza-12in': 17.50,
+      'sourdough': 9.00,
+      'turkish-bread': 7.50,
+      'gingerbread-cheesecake': 10.50,
+      'Gingerbread tiramisu': 9.50,
+      'cookies': 6.50
+    };
 
     let verifiedSubtotal = 0;
     const verifiedItems = [];
@@ -40,20 +48,28 @@ const CATALOG = {
     for (const item of items) {
       const unitPrice = CATALOG[item.cartId];
       const qty = Math.max(1, Math.min(20, Number(item.qty) || 1));
+
       if (!unitPrice) {
         return new Response(
-          JSON.stringify({ success: false, message: `Invalid menu item: ${item.name}` }),
+          JSON.stringify({ success: false, message: `Invalid menu item: ${item.name} (${item.cartId})` }),
           { status: 400, headers: { 'Content-Type': 'application/json' } }
         );
       }
+
       verifiedSubtotal += unitPrice * qty;
-      verifiedItems.push({ name: item.name, qty, lineTotal: (unitPrice * qty).toFixed(2) });
+      verifiedItems.push({
+        name: item.name,
+        qty,
+        lineTotal: (unitPrice * qty).toFixed(2)
+      });
     }
 
     const deliveryFee = (orderMethod === 'pickup' || verifiedSubtotal >= 30) ? 0 : 5.00;
     const grandTotal = (verifiedSubtotal + deliveryFee).toFixed(2);
     const orderNumber = Math.floor(1000 + Math.random() * 9000);
-        let customerActionHtml = '';
+
+    // 3. Build autofilled Receipt & Contact buttons if customer provided an email
+    let customerActionHtml = '';
     if (customer.email) {
       const itemsPlainText = verifiedItems
         .map(i => `- ${i.qty}x ${i.name}: $${i.lineTotal}`)
@@ -91,8 +107,8 @@ const CATALOG = {
         </div>
       `;
     }
-    // === STEP 3 ENDS HERE ===
 
+    // 4. Send order email via Resend API
     const itemsHtml = verifiedItems
       .map(i => `<li><strong>${i.qty}x ${i.name}</strong> — $${i.lineTotal}</li>`)
       .join('');
@@ -108,7 +124,6 @@ const CATALOG = {
       body: JSON.stringify({
         from: 'Atomic Bakery <onboarding@resend.dev>',
         to: ['artem.kulediamov@gmail.com'],
-        reply_to: customer.email || undefined,
         subject: `🍕 New Order #${orderNumber} (${orderMethod.toUpperCase()}) — $${grandTotal} NZD`,
         html: `
           <div style="font-family: sans-serif; max-width: 520px; padding: 20px; border: 2px solid #1e6f69; border-radius: 10px;">
@@ -128,49 +143,6 @@ const CATALOG = {
       })
     });
 
-    const itemsHtml = verifiedItems
-      .map(i => `<li><strong>${i.qty}x ${i.name}</strong> — $${i.lineTotal}</li>`)
-      .join('');
-
-    const resendUrl = ['https://', 'api.', 'resend.', 'com', '/emails'].join('');
-
-    const resendRes = await fetch(resendUrl, {
-      method: 'POST',
-      headers: {
-        'Authorization': `Bearer ${env.RESEND_API_KEY}`,
-        'Content-Type': 'application/json'
-      },
-    const emailPayload = {
-      from: 'Atomic Bakery <onboarding@resend.dev>',
-      to: ['artem.kulediamov@gmail.com'],
-      subject: `🍕 New Order #${orderNumber} (${orderMethod.toUpperCase()}) — $${grandTotal} NZD`,
-      html: `
-        <div style="font-family: sans-serif; max-width: 520px; padding: 20px; border: 2px solid #1e6f69; border-radius: 10px;">
-          <h2 style="color: #ff694f; margin-top: 0;">Atomic Bakery — Order #${orderNumber}</h2>
-          <p><strong>Method:</strong> ${orderMethod === 'pickup' ? '🖱 Click & Collect (15 mins)' : '🛵 Delivery'}</p>
-          <p><strong>Customer:</strong> ${customer.name} (<a href="tel:${customer.phone}">${customer.phone}</a>)</p>
-          ${customerActionHtml}
-          ${orderMethod === 'delivery' ? `<p><strong>Delivery Address:</strong> ${customer.address}</p>` : ''}
-          ${notes ? `<p><strong>Notes:</strong> ${notes}</p>` : ''}
-          <hr style="border: none; border-top: 1px dashed #ccc;">
-          <h3>Items Ordered:</h3>
-          <ul>${itemsHtml}</ul>
-          <hr style="border: none; border-top: 1px dashed #ccc;">
-          <p style="font-size: 18px;"><strong>Total: $${grandTotal} NZD</strong></p>
-        </div>
-      `
-    };
-
-    const resendRes = await fetch(resendUrl, {
-      method: 'POST',
-      headers: {
-        'Authorization': `Bearer ${env.RESEND_API_KEY}`,
-        'Content-Type': 'application/json'
-      },
-      body: JSON.stringify(emailPayload)
-    });
-
-
     const resendData = await resendRes.json();
 
     if (!resendRes.ok) {
@@ -180,14 +152,21 @@ const CATALOG = {
       );
     }
 
+    // 5. Return success & verified receipt to frontend
     return new Response(
-      JSON.stringify({ success: true, orderNumber, grandTotal, verifiedItems, emailId: resendData.id }),
+      JSON.stringify({
+        success: true,
+        orderNumber,
+        grandTotal,
+        verifiedItems,
+        emailId: resendData.id
+      }),
       { status: 200, headers: { 'Content-Type': 'application/json' } }
     );
 
   } catch (err) {
     return new Response(
-      JSON.stringify({ success: false, message: err.message }),
+      JSON.stringify({ success: false, message: err.message || 'Server error processing order.' }),
       { status: 500, headers: { 'Content-Type': 'application/json' } }
     );
   }
