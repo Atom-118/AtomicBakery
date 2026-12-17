@@ -72,7 +72,7 @@ export async function onRequestPost(context) {
           'Content-Type': 'application/json'
         },
         body: JSON.stringify({
-          from: 'Atomic Bakery <onboarding@resend.dev>',
+          from: 'Atomic Bakery <anything>@uuziloirka.resend.app',
           to: ['artem.kulediamov@gmail.com'],
           subject: `🍕 New Order #${orderNumber} (${orderMethod.toUpperCase()}) — $${grandTotal} NZD`,
           html: `
