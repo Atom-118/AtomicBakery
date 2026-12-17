@@ -37,8 +37,7 @@ document.addEventListener('DOMContentLoaded', () => {
           desc: 'Naturally leavened 24-hour fermented sourdough with a crisp golden crust & soft crumb.',
           image: 'https://www.theclevercarrot.com/wp-content/uploads/2013/12/sourdough-bread-round-1-of-1.jpg'
         },
-        {
-	 {
+  	    {
 	  id: 'turkish-bread',
 	  name: 'Warm Turkish Bread',
 	  category: 'bakery',
