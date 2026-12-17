@@ -53,8 +53,7 @@ const CATALOG = {
     const deliveryFee = (orderMethod === 'pickup' || verifiedSubtotal >= 30) ? 0 : 5.00;
     const grandTotal = (verifiedSubtotal + deliveryFee).toFixed(2);
     const orderNumber = Math.floor(1000 + Math.random() * 9000);
-    // Build autofilled mailto buttons for your inbox
-    let customerActionHtml = '';
+        let customerActionHtml = '';
     if (customer.email) {
       const itemsPlainText = verifiedItems
         .map(i => `- ${i.qty}x ${i.name}: $${i.lineTotal}`)
@@ -92,6 +91,42 @@ const CATALOG = {
         </div>
       `;
     }
+    // === STEP 3 ENDS HERE ===
+
+    const itemsHtml = verifiedItems
+      .map(i => `<li><strong>${i.qty}x ${i.name}</strong> — $${i.lineTotal}</li>`)
+      .join('');
+
+    const resendUrl = ['https://', 'api.', 'resend.', 'com', '/emails'].join('');
+
+    const resendRes = await fetch(resendUrl, {
+      method: 'POST',
+      headers: {
+        'Authorization': `Bearer ${env.RESEND_API_KEY}`,
+        'Content-Type': 'application/json'
+      },
+      body: JSON.stringify({
+        from: 'Atomic Bakery <onboarding@resend.dev>',
+        to: ['artem.kulediamov@gmail.com'],
+        reply_to: customer.email || undefined,
+        subject: `🍕 New Order #${orderNumber} (${orderMethod.toUpperCase()}) — $${grandTotal} NZD`,
+        html: `
+          <div style="font-family: sans-serif; max-width: 520px; padding: 20px; border: 2px solid #1e6f69; border-radius: 10px;">
+            <h2 style="color: #ff694f; margin-top: 0;">Atomic Bakery — Order #${orderNumber}</h2>
+            <p><strong>Method:</strong> ${orderMethod === 'pickup' ? '🖱 Click & Collect (15 mins)' : '🛵 Delivery'}</p>
+            <p><strong>Customer:</strong> ${customer.name} (<a href="tel:${customer.phone}">${customer.phone}</a>)</p>
+            ${customerActionHtml}
+            ${orderMethod === 'delivery' ? `<p><strong>Delivery Address:</strong> ${customer.address}</p>` : ''}
+            ${notes ? `<p><strong>Notes:</strong> ${notes}</p>` : ''}
+            <hr style="border: none; border-top: 1px dashed #ccc;">
+            <h3>Items Ordered:</h3>
+            <ul>${itemsHtml}</ul>
+            <hr style="border: none; border-top: 1px dashed #ccc;">
+            <p style="font-size: 18px;"><strong>Total: $${grandTotal} NZD</strong></p>
+          </div>
+        `
+      })
+    });
 
     const itemsHtml = verifiedItems
       .map(i => `<li><strong>${i.qty}x ${i.name}</strong> — $${i.lineTotal}</li>`)
