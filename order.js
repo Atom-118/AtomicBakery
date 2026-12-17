@@ -366,10 +366,7 @@ let isSubmitting = false;
   submitOrderBtn.disabled = true;
   submitOrderBtn.textContent = 'Sending Order...';
 
-        const name = document.getElementById('custName').value.trim();
-        const phone = document.getElementById('custPhone').value.trim();
         const address = custAddressInput.value.trim();
-        const notes = document.getElementById('custNotes').value.trim();
 
         try {
           const response = await fetch('/api/order', {
