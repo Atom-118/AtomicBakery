@@ -1305,5 +1305,272 @@ html {
     margin-top: 14px;
   }
 }
+/* === HOMEPAGE HERO === */
+.home-page {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 36px 24px 60px;
+}
 
+.hero-section {
+  display: grid;
+  grid-template-columns: 1.05fr 1fr;
+  gap: 36px;
+  align-items: center;
+  margin-bottom: 64px;
+}
+
+.hero-pill {
+  display: inline-block;
+  background-color: rgba(30, 111, 105, 0.14);
+  color: #1e6f69;
+  font-family: "Pangolin", cursive;
+  font-size: 1rem;
+  padding: 6px 14px;
+  border-radius: 999px;
+  margin-bottom: 14px;
+}
+
+.hero-content h1 {
+  font-family: "Pangolin", cursive;
+  font-size: clamp(2.4rem, 4.5vw, 3.6rem);
+  color: #ff694f;
+  background: transparent;
+  line-height: 1.1;
+  margin-bottom: 16px;
+}
+
+.hero-subtitle {
+  font-family: "Patrick Hand", cursive;
+  font-size: 1.4rem;
+  color: #1e6f69;
+  line-height: 1.45;
+  margin-bottom: 26px;
+}
+
+.hero-actions {
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+  margin-bottom: 24px;
+}
+
+.btn-hero-primary {
+  background-color: #ff694f;
+  color: #f8eee2;
+  font-family: "Pangolin", cursive;
+  font-size: 1.25rem;
+  padding: 14px 26px;
+  border-radius: 10px;
+  text-decoration: none;
+  box-shadow: 0 4px 12px rgba(255, 105, 79, 0.3);
+  transition: background-color 0.2s, transform 0.15s;
+}
+
+.btn-hero-primary:hover {
+  background-color: #1e6f69;
+  transform: translateY(-2px);
+}
+
+.btn-hero-secondary {
+  background-color: #ffffff;
+  color: #1e6f69;
+  border: 2px solid #1e6f69;
+  font-family: "Pangolin", cursive;
+  font-size: 1.25rem;
+  padding: 12px 24px;
+  border-radius: 10px;
+  text-decoration: none;
+  transition: all 0.2s;
+}
+
+.btn-hero-secondary:hover {
+  background-color: #1e6f69;
+  color: #f8eee2;
+}
+
+.hero-trust-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  font-family: "Patrick Hand", cursive;
+  font-size: 1.15rem;
+  color: #475569;
+}
+
+/* === UPGRADED SLIDESHOW === */
+.hero-media .slideshow-container {
+  margin: 0 auto 12px;
+  border-radius: 16px;
+  border: 3px solid #ffffff;
+  box-shadow: 0 10px 25px rgba(30, 111, 105, 0.18);
+}
+
+.hero-media .slide img {
+  height: 400px;
+}
+
+.hero-media .prev,
+.hero-media .next {
+  width: 42px;
+  height: 42px;
+  padding: 0;
+  border-radius: 50%;
+  background-color: rgba(30, 111, 105, 0.85);
+  color: #f8eee2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+}
+
+.hero-media .prev { left: 12px; }
+.hero-media .next { right: 12px; }
+
+.hero-media .prev:hover,
+.hero-media .next:hover {
+  background-color: #ff694f;
+}
+
+.hero-media .caption {
+  font-size: 1.15rem;
+  background: rgba(15, 23, 42, 0.72);
+}
+
+.dot.active,
+.dot:hover {
+  background-color: #ff694f;
+}
+
+/* === HOMEPAGE HIGHLIGHTS GRID === */
+.section-heading-center {
+  text-align: center;
+  margin-bottom: 32px;
+}
+
+.section-heading-center h2 {
+  font-family: "Pangolin", cursive;
+  font-size: clamp(1.9rem, 3.5vw, 2.6rem);
+  color: #1e6f69;
+  background: transparent;
+  margin-bottom: 6px;
+}
+
+.section-heading-center p {
+  font-size: 1.35rem;
+  color: #475569;
+}
+
+.highlights-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+  gap: 24px;
+}
+
+.highlight-card {
+  background-color: #ffffff;
+  border: 2px solid rgba(30, 111, 105, 0.15);
+  border-radius: 16px;
+  padding: 26px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+  display: flex;
+  flex-direction: column;
+}
+
+.highlight-icon {
+  font-size: 2.4rem;
+  margin-bottom: 10px;
+}
+
+.highlight-card h3 {
+  font-family: "Pangolin", cursive;
+  font-size: 1.5rem;
+  color: #1e6f69;
+  margin-bottom: 8px;
+}
+
+.highlight-card p {
+  font-size: 1.2rem;
+  color: #475569;
+  line-height: 1.45;
+  margin-bottom: 16px;
+  flex-grow: 1;
+}
+
+.text-link {
+  font-family: "Pangolin", cursive;
+  font-size: 1.15rem;
+  color: #ff694f;
+  text-decoration: none;
+}
+
+.text-link:hover {
+  color: #1e6f69;
+  text-decoration: underline;
+}
+
+/* === BRANDED LOGIN MODAL === */
+dialog#loginModal {
+  margin: auto;
+  background-color: #f8eee2;
+  border: 3px solid #1e6f69;
+  border-radius: 16px;
+  padding: 28px;
+  color: #1e6f69;
+  font-family: "Patrick Hand", cursive;
+}
+
+dialog#loginModal h2,
+dialog#loginModal h3 {
+  font-family: "Pangolin", cursive;
+  color: #ff694f;
+  background: transparent;
+  margin-bottom: 12px;
+}
+
+dialog#loginModal label {
+  font-family: "Pangolin", cursive;
+  font-size: 1.1rem;
+  color: #1e6f69;
+}
+
+dialog#loginModal input {
+  font-family: "Patrick Hand", cursive;
+  font-size: 1.15rem;
+  border: 2px solid rgba(30, 111, 105, 0.3);
+  border-radius: 8px;
+}
+
+dialog#loginModal input:focus {
+  outline: none;
+  border-color: #ff694f;
+}
+
+dialog#loginModal .submit-btn {
+  font-family: "Pangolin", cursive;
+  font-size: 1.2rem;
+  background-color: #1e6f69;
+  border-radius: 8px;
+  transition: background-color 0.2s;
+}
+
+dialog#loginModal .submit-btn:hover:not(:disabled) {
+  background-color: #ff694f;
+}
+
+@media (max-width: 850px) {
+  .hero-section {
+    grid-template-columns: 1fr;
+    text-align: center;
+  }
+
+  .hero-actions,
+  .hero-trust-row {
+    justify-content: center;
+  }
+
+  .hero-media .slide img {
+    height: 300px;
+  }
+}
 }
