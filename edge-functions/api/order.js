@@ -5,7 +5,6 @@ export async function onRequestPost(context) {
     const body = await request.json();
     const { customer, orderMethod, items, notes } = body;
 
-    // 1. Validate customer info & cart items
     if (!customer?.name || !customer?.phone || !Array.isArray(items) || items.length === 0) {
       return new Response(
         JSON.stringify({ success: false, message: 'Missing customer details or cart items.' }),
@@ -27,7 +26,6 @@ export async function onRequestPost(context) {
       );
     }
 
-    // 2. Server-side price catalog (must match cartId values in order.js)
     const CATALOG = {
       'margherita-8in': 13.00,
       'margherita-12in': 16.50,
@@ -68,7 +66,6 @@ export async function onRequestPost(context) {
     const grandTotal = (verifiedSubtotal + deliveryFee).toFixed(2);
     const orderNumber = Math.floor(1000 + Math.random() * 9000);
 
-    // 3. Build autofilled Receipt & Contact buttons if customer provided an email
     let customerActionHtml = '';
     if (customer.email) {
       const itemsPlainText = verifiedItems
@@ -107,22 +104,7 @@ export async function onRequestPost(context) {
         </div>
       `;
     }
-      const selfSubject = encodeURIComponent(`My Atomic Bakery Receipt — Order #${data.orderNumber}`);
-      const selfBody = encodeURIComponent(
-        `Atomic Bakery — Order #${data.orderNumber}\n` +
-        `Type: ${orderMethod === 'pickup' ? 'Click & Collect (123 Bakery Lane, Auckland)' : `Delivery to ${address}`}\n\n` +
-        `Items:\n` +
-        data.verifiedItems.map(i => `- ${i.qty}x ${i.name}: $${i.lineTotal}`).join('\n') +
-        `\n\nTotal Paid: $${data.grandTotal} NZD\n` +
-        `Thanks for ordering from Atomic Bakery!`
-      );
 
-      const selfReceiptBtn = document.getElementById('customerSelfReceiptBtn');
-      if (selfReceiptBtn) {
-        selfReceiptBtn.href = `mailto:${encodeURIComponent(email || '')}?subject=${selfSubject}&body=${selfBody}`;
-      }
-
-    // 4. Send order email via Resend API
     const itemsHtml = verifiedItems
       .map(i => `<li><strong>${i.qty}x ${i.name}</strong> — $${i.lineTotal}</li>`)
       .join('');
@@ -157,23 +139,22 @@ export async function onRequestPost(context) {
       })
     });
 
-    const resendData = await resendRes.json();
+    const resendResult = await resendRes.json();
 
     if (!resendRes.ok) {
       return new Response(
-        JSON.stringify({ success: false, message: `Resend rejected email: ${resendData.message || JSON.stringify(resendData)}` }),
+        JSON.stringify({ success: false, message: `Resend rejected email: ${resendResult.message || JSON.stringify(resendResult)}` }),
         { status: 502, headers: { 'Content-Type': 'application/json' } }
       );
     }
 
-    // 5. Return success & verified receipt to frontend
     return new Response(
       JSON.stringify({
         success: true,
         orderNumber,
         grandTotal,
         verifiedItems,
-        emailId: resendData.id
+        emailId: resendResult.id
       }),
       { status: 200, headers: { 'Content-Type': 'application/json' } }
     );
