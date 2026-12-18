@@ -293,6 +293,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   backToCartBtn.addEventListener('click', () => showDrawerStep('cart'));
 
+    // 9. Submit Order to Backend Endpoint
   checkoutFormView.addEventListener('submit', async (e) => {
     e.preventDefault();
     if (isSubmitting) return;
@@ -318,35 +319,56 @@ document.addEventListener('DOMContentLoaded', () => {
           orderMethod,
           customer: { name, phone, email, address },
           notes,
-          items: cart.map(item => ({ cartId: item.cartId, name: item.name, qty: item.qty }))
+          items: cart.map(item => ({
+            cartId: item.cartId,
+            name: item.name,
+            qty: item.qty
+          }))
         })
       });
 
-      const data = await response.json();
-      if (!response.ok || !data.success) {
-        alert(data.message || 'Could not place order. Please try again.');
+      const orderResult = await response.json();
+
+      if (!response.ok || !orderResult.success) {
+        alert(orderResult.message || 'Could not place order. Please try again.');
         return;
       }
 
       document.getElementById('confirmSummaryText').innerHTML =
         orderMethod === 'pickup'
-          ? `Thanks <strong>${name}</strong>! Your Click &amp; Collect order <strong>#${data.orderNumber}</strong> will be ready in <strong>15 minutes</strong>.`
-          : `Thanks <strong>${name}</strong>! Your delivery order <strong>#${data.orderNumber}</strong> is heading to <strong>${address}</strong>.`;
+          ? `Thanks <strong>${name}</strong>! Your Click &amp; Collect order <strong>#${orderResult.orderNumber}</strong> will be ready in <strong>15 minutes</strong>.`
+          : `Thanks <strong>${name}</strong>! Your delivery order <strong>#${orderResult.orderNumber}</strong> is heading to <strong>${address}</strong>.`;
 
       document.getElementById('receiptBox').innerHTML = `
         <strong>Items Ordered:</strong><br>
-        ${data.verifiedItems.map(i => `• ${i.qty}x ${i.name} ($${i.lineTotal})`).join('<br>')}
+        ${orderResult.verifiedItems.map(i => `• ${i.qty}x ${i.name} ($${i.lineTotal})`).join('<br>')}
         <hr style="margin: 8px 0; border: none; border-top: 1px dashed #cbd5e1;">
         <strong>Contact:</strong> ${phone}<br>
         ${email ? `<strong>Email:</strong> ${email}<br>` : ''}
         ${notes ? `<strong>Notes:</strong> ${notes}<br>` : ''}
-        <strong>Total Paid:</strong> $${data.grandTotal} NZD
+        <strong>Total Paid:</strong> $${orderResult.grandTotal} NZD
       `;
+
+      const selfSubject = encodeURIComponent(`My Atomic Bakery Receipt — Order #${orderResult.orderNumber}`);
+      const selfBody = encodeURIComponent(
+        `Atomic Bakery — Order #${orderResult.orderNumber}\n` +
+        `Type: ${orderMethod === 'pickup' ? 'Click & Collect (123 Bakery Lane, Auckland)' : `Delivery to ${address}`}\n\n` +
+        `Items:\n` +
+        orderResult.verifiedItems.map(i => `- ${i.qty}x ${i.name}: $${i.lineTotal}`).join('\n') +
+        `\n\nTotal Paid: $${orderResult.grandTotal} NZD\n` +
+        `Thanks for ordering from Atomic Bakery!`
+      );
+
+      const selfReceiptBtn = document.getElementById('customerSelfReceiptBtn');
+      if (selfReceiptBtn) {
+        selfReceiptBtn.href = `mailto:${encodeURIComponent(email)}?subject=${selfSubject}&body=${selfBody}`;
+      }
 
       cart = [];
       updateCartUI();
       checkoutFormView.reset();
       showDrawerStep('confirm');
+
     } catch (err) {
       console.error('Order submit error:', err);
       alert(`Order error: ${err.message}`);
@@ -364,6 +386,7 @@ document.addEventListener('DOMContentLoaded', () => {
     setTimeout(() => showDrawerStep('cart'), 300);
   });
 
+  // Initialize
   renderProducts();
   updateCartUI();
 });
