@@ -62,8 +62,9 @@
       slideTimer = setInterval(() => changeSlide(1), 4000);
     }
     showSlide(currentIndex);
-if (loginModal) {
+
 const loginModal = document.getElementById('loginModal');
+if (loginModal) {
     const loginForm = document.getElementById('loginForm');
     const errorMsg = document.getElementById('errorMsg');
     const submitBtn = document.getElementById('submitBtn');
