@@ -62,7 +62,7 @@
       slideTimer = setInterval(() => changeSlide(1), 4000);
     }
     showSlide(currentIndex);
-
+if (loginModal) {
 const loginModal = document.getElementById('loginModal');
     const loginForm = document.getElementById('loginForm');
     const errorMsg = document.getElementById('errorMsg');
@@ -122,7 +122,7 @@ const loginModal = document.getElementById('loginModal');
         submitBtn.disabled = false;
         submitBtn.textContent = 'Unlock';
       }
-    });
+    });}
 
 
 
