@@ -107,6 +107,20 @@ export async function onRequestPost(context) {
         </div>
       `;
     }
+      const selfSubject = encodeURIComponent(`My Atomic Bakery Receipt — Order #${data.orderNumber}`);
+      const selfBody = encodeURIComponent(
+        `Atomic Bakery — Order #${data.orderNumber}\n` +
+        `Type: ${orderMethod === 'pickup' ? 'Click & Collect (123 Bakery Lane, Auckland)' : `Delivery to ${address}`}\n\n` +
+        `Items:\n` +
+        data.verifiedItems.map(i => `- ${i.qty}x ${i.name}: $${i.lineTotal}`).join('\n') +
+        `\n\nTotal Paid: $${data.grandTotal} NZD\n` +
+        `Thanks for ordering from Atomic Bakery!`
+      );
+
+      const selfReceiptBtn = document.getElementById('customerSelfReceiptBtn');
+      if (selfReceiptBtn) {
+        selfReceiptBtn.href = `mailto:${encodeURIComponent(email || '')}?subject=${selfSubject}&body=${selfBody}`;
+      }
 
     // 4. Send order email via Resend API
     const itemsHtml = verifiedItems
