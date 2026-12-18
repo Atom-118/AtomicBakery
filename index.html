@@ -35,29 +35,96 @@
         <a href="Recipes.html" class="btn">Recipes</a>
     </h1>
     </header>
-    <h2>Pizza, mains & desserts for an affordable price!</h2>
-<div class="slideshow-container">
-    <div class="slide fade">
-        <img src="https://www.foodandwine.com/thmb/7BpSJWDh1s-2M2ooRPHoy07apq4=/1500x0/filters:no_upscale():max_bytes(150000):strip_icc()/mozzarella-pizza-margherita-FT-RECIPE0621-11fa41ceb1a5465d9036a23da87dd3d4.jpg" alt="Pizza Margarita">
-        <div class="caption">Pizza Margherita</div>
-    </div>
-    <div class="slide fade">
-        <img src="Atomic Bakery.png" alt="Atomic Bakery">
-    </div>
-    <div class="slide fade">
-        <img src="https://kitchenatics.com/wp-content/uploads/2020/09/Cheese-pizza-1.jpg" alt="Cheese Pizza">
-        <div class="caption">Cheese pizza</div>
+<main class="home-page">
+  <!-- 1. HERO SECTION -->
+  <section class="hero-section">
+    <div class="hero-content">
+      <span class="hero-pill">🔥 Baked Fresh Daily in Auckland</span>
+      <h1>Handcrafted Sourdough Pizza, Mains &amp; Sweet Treats</h1>
+      <p class="hero-subtitle">
+        24-hour fermented dough, crusty artisan loaves &amp; decadent desserts at an affordable price. Ready in 15 minutes for Click &amp; Collect!
+      </p>
+
+      <div class="hero-actions">
+        <a href="Order.html" class="btn-hero-primary">🍕 Order Online Now</a>
+        <a href="menu.html" class="btn-hero-secondary">View Full Menu</a>
+      </div>
+
+      <!-- Quick Value Badges -->
+      <div class="hero-trust-row">
+        <span>⏱ 15-Min Pickup</span>
+        <span>📦 Free Delivery $30+</span>
+        <span>🌿 Wild-Yeast Sourdough</span>
+      </div>
     </div>
 
-    <!-- Navigation Arrows -->
-    <button class="prev" onclick="changeSlide(-1)">&#10094;</button>
-    <button class="next" onclick="changeSlide(1)">&#10095;</button>
-</div>
-<div class="dots">
-    <span class="dot" onclick="goToSlide(0)"></span>
-    <span class="dot" onclick="goToSlide(1)"></span>
-    <span class="dot" onclick="goToSlide(2)"></span>
-</div>
+    <!-- 2. UPGRADED HERO SLIDESHOW -->
+    <div class="hero-media">
+      <div class="slideshow-container">
+        <div class="slide fade">
+          <img src="https://gstatic.com" alt="Fresh Pizza Margherita with basil">
+          <div class="caption">Pizza Margherita — Fresh Mozzarella &amp; Sweet Basil</div>
+        </div>
+
+        <div class="slide fade">
+          <img src="https://kitchenatics.com" alt="Triple Cheese Pizza">
+          <div class="caption">New! Triple Cheese Pizza — Mozzarella, Aged Cheddar &amp; Parmesan</div>
+        </div>
+
+        <div class="slide fade">
+          <img src="https://theclevercarrot.com" alt="Artisan Sourdough Loaf">
+          <div class="caption">Artisan Sourdough Loaf — 24-Hour Cold Fermented</div>
+        </div>
+
+        <div class="slide fade">
+          <img src="https://phototourl.com" alt="Gingerbread Cheesecake">
+          <div class="caption">Seasonal Special — Spiced Gingerbread Cheesecake</div>
+        </div>
+
+        <button type="button" class="prev" onclick="changeSlide(-1)" aria-label="Previous slide">&#10094;</button>
+        <button type="button" class="next" onclick="changeSlide(1)" aria-label="Next slide">&#10095;</button>
+      </div>
+
+      <div class="dots">
+        <span class="dot" onclick="goToSlide(0)"></span>
+        <span class="dot" onclick="goToSlide(1)"></span>
+        <span class="dot" onclick="goToSlide(2)"></span>
+        <span class="dot" onclick="goToSlide(3)"></span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. SIGNATURE HIGHLIGHTS (3-COLUMN CARDS) -->
+  <section class="home-highlights">
+    <div class="section-heading-center">
+      <h2>Why Auckland Loves Atomic Bakery</h2>
+      <p>Simple, honest ingredients baked from scratch every morning.</p>
+    </div>
+
+    <div class="highlights-grid">
+      <div class="highlight-card">
+        <div class="highlight-icon">🍕</div>
+        <h3>8" &amp; 12" Sourdough Pizzas</h3>
+        <p>Hand-stretched wild-yeast bases topped with San Marzano tomatoes and real NZ cheeses, starting at $13.00.</p>
+        <a href="Order.html" class="text-link">Build Your Order →</a>
+      </div>
+
+      <div class="highlight-card">
+        <div class="highlight-icon">🍞</div>
+        <h3>Warm Daily Breads</h3>
+        <p>From blistered Artisan Sourdough loaves to pillowy sesame Turkish Bread pulled straight from the oven.</p>
+        <a href="menu.html#bakery" class="text-link">See Bakery Menu →</a>
+      </div>
+
+      <div class="highlight-card">
+        <div class="highlight-icon">👩‍🍳</div>
+        <h3>Bake Along at Home</h3>
+        <p>Want to try our dough or brown-butter choc-chip cookies in your own kitchen? Check out our step-by-step recipes.</p>
+        <a href="recipes.html" class="text-link">Explore Recipes →</a>
+      </div>
+    </div>
+  </section>
+</main>
 <footer class="site-footer">
     <div class="footer-container">
         <!-- Column 1: Brand & Copyright -->
