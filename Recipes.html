@@ -36,34 +36,181 @@
         <a href="Recipes.html" class="btn">Recipes</a>
     </h1>
 </header>
-<div class="slideshow-container">
-    <a href="Pizza Dough.html">
-    <div class="slide fade">
-        <img src="https://sallysbakingaddiction.com/wp-content/uploads/2019/01/pizza-dough-recipe-for-beginners.jpg" alt="Pizza Margarita">
-        <div class="caption">Pizza Dough</div>
-    </div></a>
-    <div class="slide fade">
-        <img src="https://www.foodandwine.com/thmb/7BpSJWDh1s-2M2ooRPHoy07apq4=/1500x0/filters:no_upscale():max_bytes(150000):strip_icc()/mozzarella-pizza-margherita-FT-RECIPE0621-11fa41ceb1a5465d9036a23da87dd3d4.jpg" alt="Pizza Margarita">
-        <div class="caption">Pizza Margarita</div>
+<main class="recipes-page">
+  <!-- Hero Header -->
+  <section class="recipes-hero">
+    <h1>Atomic Bakery Recipe Book</h1>
+    <p>Bake our kitchen favourites at home using NZ metric measurements. Tap ingredients to check them off or double any batch size!</p>
+
+    <!-- Filter & Print Controls -->
+    <div class="recipe-toolbar">
+      <div class="filter-tabs" role="tablist" aria-label="Filter recipes by category">
+        <button type="button" class="filter-btn active" data-recipe-cat="all">All Recipes (6)</button>
+        <button type="button" class="filter-btn" data-recipe-cat="pizza">🍕 Pizza</button>
+        <button type="button" class="filter-btn" data-recipe-cat="bakery">🍞 Bakery</button>
+        <button type="button" class="filter-btn" data-recipe-cat="desserts">🍰 Desserts</button>
+      </div>
+
+      <button type="button" onclick="window.print()" class="jump-pill print-btn">🖨️ Print Recipes</button>
     </div>
-    <div class="slide fade">
-        <img src="https://www.liveeatlearn.com/wp-content/uploads/2025/09/Veggie-Pizza-12.jpg" alt="Vegetarian Pizza">
-        <div class="caption">Vegetarian Pizza</div>
-    </div>
-    <div class="slide fade">
-        <img src="https://kitchenatics.com/wp-content/uploads/2020/09/Cheese-pizza-1.jpg" alt="Cheese Pizza">
-        <div class="caption">Cheese pizza</div>
+  </section>
+
+  <!-- RECIPE 1: SOURDOUGH PIZZA DOUGH -->
+  <article id="pizza-dough" class="recipe-card" data-category="pizza">
+    <div class="recipe-card-header">
+      <div>
+        <span class="recipe-tag">🍕 Pizza Base</span>
+        <h2>24-Hour Sourdough Pizza Dough</h2>
+      </div>
+      <div class="recipe-meta-pills">
+        <span>⏱ Prep: 25 mins</span>
+        <span>🌙 Ferment: 24 hrs</span>
+        <span>🔥 245°C / 475°F</span>
+        <span class="yield-badge" data-base-yield="3× 12&quot; Pizzas">Yield: 3× 12" Pizzas</span>
+      </div>
     </div>
 
-    <!-- Navigation Arrows -->
-    <button class="prev" onclick="changeSlide(-1)">&#10094;</button>
-    <button class="next" onclick="changeSlide(1)">&#10095;</button>
-</div>
-<div class="dots">
-    <span class="dot" onclick="goToSlide(0)"></span>
-    <span class="dot" onclick="goToSlide(1)"></span>
-    <span class="dot" onclick="goToSlide(2)"></span>
-</div>
+    <div class="recipe-body-grid">
+      <section class="recipe-ingredients">
+        <div class="ingredients-top-row">
+          <h3>Ingredients</h3>
+          <div class="batch-controls">
+            <button type="button" class="scale-btn active" data-scale="1">1×</button>
+            <button type="button" class="scale-btn" data-scale="2">2×</button>
+            <button type="button" class="reset-checks-btn">Reset</button>
+          </div>
+        </div>
+
+        <ul class="ingredient-list">
+          <li><label class="ingredient-item"><input type="checkbox"><span><strong class="qty" data-base="500">500</strong>g high-grade bread flour</span></label></li>
+          <li><label class="ingredient-item"><input type="checkbox"><span><strong class="qty" data-base="325">325</strong>ml lukewarm water</span></label></li>
+          <li><label class="ingredient-item"><input type="checkbox"><span><strong class="qty" data-base="100">100</strong>g active bubbly sourdough starter (or 1 tsp instant yeast)</span></label></li>
+          <li><label class="ingredient-item"><input type="checkbox"><span><strong class="qty" data-base="12">12</strong>g fine sea salt</span></label></li>
+          <li><label class="ingredient-item"><input type="checkbox"><span><strong class="qty" data-base="15">15</strong>ml extra-virgin olive oil</span></label></li>
+        </ul>
+
+        <div class="baker-tip">
+          <strong>💡 Baker's Tip:</strong> Keep the centre thin and leave a 2cm puffy rim when stretching so you get those signature blistered air pockets.
+        </div>
+      </section>
+
+      <section class="recipe-steps">
+        <h3>Method</h3>
+        <ol class="custom-list">
+          <li>Whisk the active starter, lukewarm water, and olive oil in a large bowl until milky.</li>
+          <li>Add the high-grade flour and sea salt, mixing until no dry flour remains. Cover and rest for 30 minutes.</li>
+          <li>Perform 3 sets of stretch-and-folds spaced 30 minutes apart until smooth and elastic.</li>
+          <li>Divide into equal dough balls (~310g each), place in lightly oiled containers, and cold-ferment in the fridge for 24 hours.</li>
+          <li>Rest at room temperature for 1 hour before baking. Stretch onto semolina, add toppings, and bake on a preheated pizza stone at <strong>245°C</strong> for 8–10 minutes.</li>
+        </ol>
+      </section>
+    </div>
+  </article>
+
+  <!-- RECIPE 2: ARTISAN SOURDOUGH LOAF -->
+  <article id="sourdough-loaf" class="recipe-card" data-category="bakery">
+    <div class="recipe-card-header">
+      <div>
+        <span class="recipe-tag">🍞 Bakery</span>
+        <h2>Artisan Country Sourdough Loaf</h2>
+      </div>
+      <div class="recipe-meta-pills">
+        <span>⏱ Active: 30 mins</span>
+        <span>🌙 Ferment: 18 hrs</span>
+        <span>🔥 230°C / 450°F</span>
+        <span class="yield-badge" data-base-yield="1 Large Loaf">Yield: 1 Large Loaf</span>
+      </div>
+    </div>
+
+    <div class="recipe-body-grid">
+      <section class="recipe-ingredients">
+        <div class="ingredients-top-row">
+          <h3>Ingredients</h3>
+          <div class="batch-controls">
+            <button type="button" class="scale-btn active" data-scale="1">1×</button>
+            <button type="button" class="scale-btn" data-scale="2">2×</button>
+            <button type="button" class="reset-checks-btn">Reset</button>
+          </div>
+        </div>
+
+        <ul class="ingredient-list">
+          <li><label class="ingredient-item"><input type="checkbox"><span><strong class="qty" data-base="450">450</strong>g strong white bread flour</span></label></li>
+          <li><label class="ingredient-item"><input type="checkbox"><span><strong class="qty" data-base="50">50</strong>g wholemeal flour</span></label></li>
+          <li><label class="ingredient-item"><input type="checkbox"><span><strong class="qty" data-base="350">350</strong>ml warm filtered water (28°C)</span></label></li>
+          <li><label class="ingredient-item"><input type="checkbox"><span><strong class="qty" data-base="100">100</strong>g active sourdough starter</span></label></li>
+          <li><label class="ingredient-item"><input type="checkbox"><span><strong class="qty" data-base="10">10</strong>g fine sea salt</span></label></li>
+        </ul>
+
+        <div class="baker-tip">
+          <strong>💡 Baker's Tip:</strong> Drop 2 ice cubes behind the baking paper inside your Dutch oven right before closing the lid to create extra steam for a blistered crust.
+        </div>
+      </section>
+
+      <section class="recipe-steps">
+        <h3>Method</h3>
+        <ol class="custom-list">
+          <li>Mix flours and water together and rest (autolyse) for 45 minutes.</li>
+          <li>Dimple in the active starter and sea salt, kneading gently for 3–4 minutes until absorbed.</li>
+          <li>Bulk ferment at room temperature for 4–5 hours, doing 4 sets of coil folds every 45 minutes.</li>
+          <li>Shape tightly into a round boule, dust with rice flour, and chill overnight in a banneton basket.</li>
+          <li>Score the top with a sharp blade and bake in a preheated Dutch oven at <strong>230°C</strong> covered for 20 minutes, then uncovered for 20–25 minutes until deep mahogany.</li>
+        </ol>
+      </section>
+    </div>
+  </article>
+
+  <!-- RECIPE 3: WARM TURKISH BREAD -->
+  <article id="turkish-bread" class="recipe-card" data-category="bakery">
+    <div class="recipe-card-header">
+      <div>
+        <span class="recipe-tag">🍞 Bakery</span>
+        <h2>Pillowy Sesame Turkish Bread (Pide)</h2>
+      </div>
+      <div class="recipe-meta-pills">
+        <span>⏱ Prep: 20 mins</span>
+        <span>⏳ Rise: 90 mins</span>
+        <span>🔥 220°C / 425°F</span>
+        <span class="yield-badge" data-base-yield="2 Oval Loaves">Yield: 2 Oval Loaves</span>
+      </div>
+    </div>
+
+    <div class="recipe-body-grid">
+      <section class="recipe-ingredients">
+        <div class="ingredients-top-row">
+          <h3>Ingredients</h3>
+          <div class="batch-controls">
+            <button type="button" class="scale-btn active" data-scale="1">1×</button>
+            <button type="button" class="scale-btn" data-scale="2">2×</button>
+            <button type="button" class="reset-checks-btn">Reset</button>
+          </div>
+        </div>
+
+        <ul class="ingredient-list">
+          <li><label class="ingredient-item"><input type="checkbox"><span><strong class="qty" data-base="500">500</strong>g high-grade flour</span></label></li>
+          <li><label class="ingredient-item"><input type="checkbox"><span><strong class="qty" data-base="330">330</strong>ml warm water</span></label></li>
+          <li><label class="ingredient-item"><input type="checkbox"><span><strong class="qty" data-base="7">7</strong>g (2 tsp) instant dry yeast</span></label></li>
+          <li><label class="ingredient-item"><input type="checkbox"><span><strong class="qty" data-base="10">10</strong>g caster sugar + <strong class="qty" data-base="10">10</strong>g sea salt</span></label></li>
+          <li><label class="ingredient-item"><input type="checkbox"><span><strong class="qty" data-base="30">30</strong>ml extra-virgin olive oil (plus extra for brushing)</span></label></li>
+          <li><label class="ingredient-item"><input type="checkbox"><span><strong class="qty" data-base="2">2</strong> tbsp toasted sesame seeds &amp; nigella seeds</span></label></li>
+        </ul>
+
+        <div class="baker-tip">
+          <strong>💡 Baker's Tip:</strong> Dip your fingertips in olive oil when pressing the classic diamond pattern into the dough so your fingers don't stick or deflate the bubbles.
+        </div>
+      </section>
+
+      <section class="recipe-steps">
+        <h3>Method</h3>
+        <ol class="custom-list">
+          <li>Combine warm water, yeast, and sugar; let foam for 5 minutes.</li>
+          <li>Stir in flour, salt, and olive oil until a soft, slightly tacky dough forms. Knead for 8 minutes, then rise covered for 1 hour until doubled.</li>
+          <li>Divide into 2 pieces, gently stretch each into a 30cm oval on lined trays, and rest 20 minutes.</li>
+          <li>Brush generously with olive oil (or 1 egg yolk + 1 tbsp milk), press a diamond grid pattern with oiled fingertips, and scatter with sesame and nigella seeds.</li>
+          <li>Bake at <strong>220°C</strong> for 14–16 minutes until puffed and golden brown.</li>
+        </ol>
+      </section>
+    </div>
+  </article>
 <main id="app"></main>
 <dialog id="loginModal">
     <h2 style="margin-top: 0;">Private Access</h2>
