@@ -1609,4 +1609,58 @@ dialog#loginModal .submit-btn:hover:not(:disabled) {
     height: 300px;
   }
 }
+.recipe-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 14px;
+  max-width: 1050px;
+  margin: 0 auto;
+}
+
+.recipe-toolbar .filter-tabs {
+  margin-bottom: 0;
+}
+
+.batch-controls {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.scale-btn {
+  background-color: #f8eee2;
+  color: #1e6f69;
+  border: 1.5px solid #1e6f69;
+  font-family: "Pangolin", cursive;
+  font-size: 0.9rem;
+  padding: 4px 10px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.scale-btn.active,
+.scale-btn:hover {
+  background-color: #1e6f69;
+  color: #f8eee2;
+}
+
+.baker-tip {
+  margin-top: 18px;
+  padding: 12px 14px;
+  background-color: #f8eee2;
+  border-left: 4px solid #ff694f;
+  border-radius: 8px;
+  font-family: "Patrick Hand", cursive;
+  font-size: 1.15rem;
+  color: #1e6f69;
+  line-height: 1.4;
+}
+
+.recipe-card.hidden-recipe {
+  display: none;
+}
+
 }
