@@ -563,16 +563,42 @@ to { opacity: 1; }
   cursor: pointer;
   transition: background-color 0.2s ease;
 }
+.size-selector {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  background-color: #f8eee2;
+  padding: 5px;
+  border-radius: 10px;
+  border: 1.5px solid rgba(30, 111, 105, 0.25);
+  margin-bottom: 14px;
+}
+
 .size-btn {
-    width: 40%;
-  background-color: #ff694f;
-  color: #f8eee2;
-  font-family: "Pangolin", cursive;
-  font-size: 1rem;
+  appearance: none;
   border: none;
-  padding: 11px;
-  border-radius: 4px;
+  background-color: transparent;
+  color: #1e6f69;
+  font-family: "Pangolin", cursive;
+  font-size: 1.05rem;
+  padding: 7px 10px;
+  border-radius: 7px;
   cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease, transform 0.1s ease, box-shadow 0.2s ease;
+}
+
+.size-btn:hover:not(.active) {
+  background-color: rgba(30, 111, 105, 0.12);
+}
+
+.size-btn.active {
+  background-color: #1e6f69;
+  color: #f8eee2;
+  box-shadow: 0 2px 6px rgba(30, 111, 105, 0.25);
+}
+
+.size-btn:active {
+  transform: scale(0.97);
 }
 .btn-add-cart:hover {
   background-color: #ff694f;
