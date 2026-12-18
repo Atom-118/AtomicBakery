@@ -7,7 +7,7 @@ document.addEventListener('DOMContentLoaded', () => {
       sizes: { '8in': 13.00, '12in': 16.50 },
       badge: 'Classic',
       desc: 'Hand-stretched sourdough base, crushed tomato sauce, fresh mozzarella & sweet basil.',
-      image: 'https://gstatic.com'
+      image: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcThaHUu6lPwm-_KNgKnYYp4osnRsdcnJVin8LZQyxLrmw&s=10'
     },
     {
       id: 'vegetarian',
@@ -16,7 +16,7 @@ document.addEventListener('DOMContentLoaded', () => {
       sizes: { '8in': 14.50, '12in': 18.00 },
       badge: 'Veggie',
       desc: 'Roasted bell peppers, mushrooms, red onion, olives, sweetcorn & melted mozzarella.',
-      image: 'https://loveandlemons.com'
+      image: 'https://cdn.loveandlemons.com/wp-content/uploads/2023/02/vegetarian-pizza.jpg'
     },
     {
       id: 'cheese-pizza',
@@ -25,7 +25,7 @@ document.addEventListener('DOMContentLoaded', () => {
       sizes: { '8in': 14.00, '12in': 17.50 },
       badge: 'New!',
       desc: 'Melted mozzarella, sharp aged cheddar, and parmesan on our signature tomato base.',
-      image: 'https://kitchenatics.com'
+      image: 'https://kitchenatics.com/wp-content/uploads/2020/09/Cheese-pizza-1.jpg'
     },
     {
       id: 'sourdough',
@@ -34,7 +34,7 @@ document.addEventListener('DOMContentLoaded', () => {
       price: 9.00,
       badge: 'Baked Daily',
       desc: 'Naturally leavened 24-hour fermented sourdough with a crisp golden crust & soft crumb.',
-      image: 'https://theclevercarrot.com'
+      image: 'https://www.theclevercarrot.com/wp-content/uploads/2013/12/sourdough-bread-round-1-of-1.jpg'
     },
     {
       id: 'turkish-bread',
@@ -43,7 +43,7 @@ document.addEventListener('DOMContentLoaded', () => {
       price: 7.50,
       badge: 'Fresh',
       desc: 'Soft, pillowy olive-oil flatbread baked golden and topped with toasted sesame and nigella seeds.',
-      image: 'https://recipetineats.com'
+      image: 'https://cdn77-s3.lazycatkitchen.com/wp-content/uploads/2015/09/no-knead-turkish-bread-top-down-800x534.jpg'
     },
     {
       id: 'gingerbread-cheesecake',
@@ -52,7 +52,7 @@ document.addEventListener('DOMContentLoaded', () => {
       price: 10.50,
       badge: 'Seasonal',
       desc: 'Creamy spiced vanilla cheesecake on a crunchy ginger biscuit base with caramel drizzle.',
-      image: 'https://phototourl.com'
+      image: 'https://cdn.phototourl.com/anon/2026-12-16-fbbbad3d-c298-4569-b995-b9e90567d32c.png'
     },
     {
       id: 'Gingerbread tiramisu',
@@ -61,7 +61,7 @@ document.addEventListener('DOMContentLoaded', () => {
       price: 9.50,
       badge: 'New!',
       desc: 'Espresso-soaked gingernut biscuits layered with whipped mascarpone & dusted cocoa.',
-      image: 'https://contentstack.com'
+      image: 'https://au-images.contentstack.com/v3/assets/blt49c8ba44aabcc4e3/blt68a76ced9a10377b/690bda6c90bf9026c07bb492/gingerbread-tiramisu.jpg?width=360&height=360&fit=crop&format=webp&disable=upscale&dpr=1&quality=70&auto=webp'
     },
     {
       id: 'cookies',
@@ -70,7 +70,7 @@ document.addEventListener('DOMContentLoaded', () => {
       price: 6.50,
       badge: '3 Pack',
       desc: 'Warm, chewy brown-butter cookies loaded with dark and milk chocolate chunks.',
-      image: 'https://chelsea.co.nz'
+      image: 'https://www.chelsea.co.nz/hs-fs/hubfs/Recipe%20images/Best%20Chocolate%20Chip%20Cookie%20Recipe%20NZ%20Chelsea%20Sugar.jpg?width=789&height=645&name=Best%20Chocolate%20Chip%20Cookie%20Recipe%20NZ%20Chelsea%20Sugar.jpg'
     }
   ];
 
