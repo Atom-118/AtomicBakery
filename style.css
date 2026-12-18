@@ -564,13 +564,13 @@ to { opacity: 1; }
   transition: background-color 0.2s ease;
 }
 .size-btn {
-    width: 100%;
+    width: 40%;
   background-color: #ff694f;
   color: #f8eee2;
   font-family: "Pangolin", cursive;
   font-size: 1rem;
   border: none;
-  padding: 6px;
+  padding: 11px;
   border-radius: 4px;
   cursor: pointer;
 }
