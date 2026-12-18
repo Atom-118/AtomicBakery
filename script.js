@@ -1,4 +1,57 @@
- (function() {
+// === RECIPES PAGE INTERACTIVITY ===
+const recipeFilterBtns = document.querySelectorAll('[data-recipe-cat]');
+const recipeCards = document.querySelectorAll('.recipe-card');
+
+if (recipeFilterBtns.length > 0 && recipeCards.length > 0) {
+  // 1. Filter recipes by category (All / Pizza / Bakery / Desserts)
+  recipeFilterBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      recipeFilterBtns.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const cat = btn.dataset.recipeCat;
+
+      recipeCards.forEach(card => {
+        const matches = cat === 'all' || card.dataset.category === cat;
+        card.classList.toggle('hidden-recipe', !matches);
+      });
+    });
+  });
+
+  // 2. Per-card 1x / 2x Batch Scaler & Checkbox Reset
+  recipeCards.forEach(card => {
+    const scaleBtns = card.querySelectorAll('.scale-btn');
+    const qtyEls = card.querySelectorAll('.qty');
+    const yieldBadge = card.querySelector('.yield-badge');
+    const resetBtn = card.querySelector('.reset-checks-btn');
+
+    scaleBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        scaleBtns.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const multiplier = Number(btn.dataset.scale);
+
+        qtyEls.forEach(el => {
+          const baseVal = Number(el.dataset.base);
+          el.textContent = baseVal * multiplier;
+        });
+
+        if (yieldBadge) {
+          const baseYield = yieldBadge.dataset.baseYield;
+          yieldBadge.textContent = multiplier === 1 ? `Yield: ${baseYield}` : `Yield: ${baseYield} (Double Batch)`;
+        }
+      });
+    });
+
+    if (resetBtn) {
+      resetBtn.addEventListener('click', () => {
+        card.querySelectorAll('input[type="checkbox"]').forEach(cb => {
+          cb.checked = false;
+        });
+      });
+    }
+  });
+}
+(function() {
     const marquee = document.getElementById('js-marquee');
     const track = document.getElementById('js-track');
     const originalGroup = document.getElementById('original-group');
