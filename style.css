@@ -51,46 +51,6 @@ background: #f8eee2;
 margin: 0;
 font-size: 30px;
 }
-/* Normal screen button style */
-.print-single-btn {
-  background-color: #ff694f;
-  color: #ffffff;
-  border: 1.5px solid #ff694f;
-  font-family: "Pangolin", cursive;
-  font-size: 0.9rem;
-  padding: 4px 10px;
-  border-radius: 6px;
-  cursor: pointer;
-  transition: background-color 0.15s ease;
-}
-
-.print-single-btn:hover {
-  background-color: #1e6f69;
-  border-color: #1e6f69;
-}
-
-/* Single-recipe print mode */
-@media print {
-  .batch-controls,
-  .recipe-toolbar {
-    display: none !important;
-  }
-
-  /* When printing a single recipe, hide all other recipe cards */
-  body.printing-single-recipe .recipe-card:not(.print-target) {
-    display: none !important;
-  }
-
-  /* If printing ALL recipes, start each recipe on a fresh page */
-  body:not(.printing-single-recipe) .recipe-card {
-    break-inside: avoid;
-    page-break-after: always;
-  }
-
-  body:not(.printing-single-recipe) .recipe-card:last-of-type {
-    page-break-after: auto;
-  }
-}
 .btn {
         /* Reset & Typography */
         appearance: none;
@@ -1648,18 +1608,11 @@ dialog#loginModal .submit-btn:hover:not(:disabled) {
     height: 300px;
   }
 }
-.recipe-toolbar {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 14px;
-  max-width: 1050px;
-  margin: 0 auto;
-}
-
-.recipe-toolbar .filter-tabs {
-  margin-bottom: 0;
+/* === 1. CRISP BOLD TEXT & UNIFIED RECIPE CONTROLS === */
+.recipe-card strong {
+  font-family: "Pangolin", cursive;
+  font-weight: 400;
+  color: #ff694f;
 }
 
 .batch-controls {
@@ -1668,16 +1621,23 @@ dialog#loginModal .submit-btn:hover:not(:disabled) {
   gap: 6px;
 }
 
+.scale-btn,
+.reset-checks-btn,
+.print-single-btn {
+  appearance: none;
+  font-family: "Pangolin", cursive;
+  font-size: 0.95rem;
+  line-height: 1.2;
+  padding: 5px 10px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
 .scale-btn {
   background-color: #f8eee2;
   color: #1e6f69;
   border: 1.5px solid #1e6f69;
-  font-family: "Pangolin", cursive;
-  font-size: 0.9rem;
-  padding: 4px 10px;
-  border-radius: 6px;
-  cursor: pointer;
-  transition: all 0.15s ease;
 }
 
 .scale-btn.active,
@@ -1686,20 +1646,142 @@ dialog#loginModal .submit-btn:hover:not(:disabled) {
   color: #f8eee2;
 }
 
-.baker-tip {
-  margin-top: 18px;
-  padding: 12px 14px;
-  background-color: #f8eee2;
-  border-left: 4px solid #ff694f;
-  border-radius: 8px;
-  font-family: "Patrick Hand", cursive;
-  font-size: 1.15rem;
+.reset-checks-btn {
+  background-color: #ffffff;
+  color: #475569;
+  border: 1.5px solid #cbd5e1;
+}
+
+.reset-checks-btn:hover {
+  border-color: #1e6f69;
   color: #1e6f69;
-  line-height: 1.4;
 }
 
-.recipe-card.hidden-recipe {
-  display: none;
+.print-single-btn {
+  background-color: #ff694f;
+  color: #ffffff;
+  border: 1.5px solid #ff694f;
 }
 
+.print-single-btn:hover {
+  background-color: #1e6f69;
+  border-color: #1e6f69;
+}
+
+/* === 2. COMPACT, PAPER-SAVING PRINT STYLES === */
+@media print {
+  /* Hide web chrome, buttons, and empty checkboxes */
+  .site-header,
+  .recipes-hero,
+  .menu-jump-nav,
+  .batch-controls,
+  .menu-cta-banner,
+  .site-footer,
+  .ingredient-item input[type="checkbox"],
+  dialog {
+    display: none !important;
+  }
+
+  /* Single-recipe mode: hide every card except the clicked one */
+  body.printing-single-recipe .recipe-card:not(.print-target) {
+    display: none !important;
+  }
+
+  body,
+  .recipes-page {
+    background: #ffffff !important;
+    color: #111827 !important;
+    font-size: 11pt !important;
+    max-width: 100% !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+
+  /* Compact cards so 2–3 recipes fit per A4 page without wasting paper */
+  .recipe-card {
+    background: #ffffff !important;
+    border: 1.5px solid #1e6f69 !important;
+    border-radius: 8px !important;
+    padding: 12px 16px !important;
+    margin-bottom: 14px !important;
+    box-shadow: none !important;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .recipe-card-header {
+    padding-bottom: 8px !important;
+    margin-bottom: 10px !important;
+    border-bottom: 1.5px solid #1e6f69 !important;
+  }
+
+  .recipe-tag {
+    display: none !important;
+  }
+
+  .recipe-card-header h2 {
+    font-size: 15pt !important;
+    color: #1e6f69 !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .recipe-meta-pills span {
+    font-size: 9.5pt !important;
+    padding: 2px 8px !important;
+    background: #f8eee2 !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .recipe-body-grid {
+    display: grid !important;
+    grid-template-columns: 1fr 1.6fr !important;
+    gap: 16px !important;
+  }
+
+  .ingredients-top-row h3,
+  .recipe-steps h3 {
+    font-size: 12pt !important;
+    margin-bottom: 6px !important;
+  }
+
+  /* Turn interactive checkboxes into clean bullet points for print */
+  .ingredient-item {
+    padding: 2px 0 !important;
+    border-bottom: none !important;
+    font-size: 10.5pt !important;
+    line-height: 1.3 !important;
+  }
+
+  .ingredient-item::before {
+    content: "• ";
+    color: #ff694f;
+    font-weight: bold;
+    margin-right: 4px;
+  }
+
+  .recipe-steps .custom-list li {
+    font-size: 10.5pt !important;
+    line-height: 1.35 !important;
+    margin-bottom: 6px !important;
+  }
+
+  .recipe-steps .custom-list li::before {
+    width: 20px !important;
+    height: 20px !important;
+    font-size: 9.5pt !important;
+    margin-right: 8px !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .baker-tip {
+    margin-top: 8px !important;
+    padding: 6px 10px !important;
+    font-size: 9.5pt !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+}
 }
