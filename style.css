@@ -51,7 +51,46 @@ background: #f8eee2;
 margin: 0;
 font-size: 30px;
 }
+/* Normal screen button style */
+.print-single-btn {
+  background-color: #ff694f;
+  color: #ffffff;
+  border: 1.5px solid #ff694f;
+  font-family: "Pangolin", cursive;
+  font-size: 0.9rem;
+  padding: 4px 10px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
 
+.print-single-btn:hover {
+  background-color: #1e6f69;
+  border-color: #1e6f69;
+}
+
+/* Single-recipe print mode */
+@media print {
+  .batch-controls,
+  .recipe-toolbar {
+    display: none !important;
+  }
+
+  /* When printing a single recipe, hide all other recipe cards */
+  body.printing-single-recipe .recipe-card:not(.print-target) {
+    display: none !important;
+  }
+
+  /* If printing ALL recipes, start each recipe on a fresh page */
+  body:not(.printing-single-recipe) .recipe-card {
+    break-inside: avoid;
+    page-break-after: always;
+  }
+
+  body:not(.printing-single-recipe) .recipe-card:last-of-type {
+    page-break-after: auto;
+  }
+}
 .btn {
         /* Reset & Typography */
         appearance: none;
