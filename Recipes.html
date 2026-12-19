@@ -12,24 +12,7 @@
 </head>
 
 <body>
-    <main id="app"></main>
-<dialog id="loginModal">
-    <h2 style="margin-top: 0;">Private Access</h2>
-    <p id="errorMsg" class="error-msg">Invalid credentials. Access denied.</p>
 
-    <form id="loginForm">
-        <div class="form-group">
-            <label for="username">Username</label>
-            <input type="text" id="username" autocomplete="username" required>
-        </div>
-
-        <div class="form-group">
-            <label for="password">Password</label>
-            <input type="password" id="password" autocomplete="current-password" required>
-        </div>
-
-        <button type="submit" id="submitBtn" class="submit-btn">Unlock</button>
-    </form>
 <header class="site-header">
     <div id="js-marquee" style="width: 100%; overflow: hidden; background: #ff694f; color: #fff; padding: 12px 0; display: flex; cursor: pointer;">
         <div id="js-track" style="display: flex; width: max-content; will-change: transform;">
@@ -54,6 +37,25 @@
         <a href="Recipes.html" class="btn">Recipes</a>
     </h1>
 </header>
+        <main id="app"></main>
+<dialog id="loginModal">
+    <h2 style="margin-top: 0;">Private Access</h2>
+    <p id="errorMsg" class="error-msg">Invalid credentials. Access denied.</p>
+
+    <form id="loginForm">
+        <div class="form-group">
+            <label for="username">Username</label>
+            <input type="text" id="username" autocomplete="username" required>
+        </div>
+
+        <div class="form-group">
+            <label for="password">Password</label>
+            <input type="password" id="password" autocomplete="current-password" required>
+        </div>
+
+        <button type="submit" id="submitBtn" class="submit-btn">Unlock</button>
+    </form>
+    </dialog>
 <main class="recipes-page">
   <section class="recipes-hero">
     <h1>Atomic Bakery Recipe Book</h1>
@@ -372,7 +374,7 @@
     </div>
     <a href="Order.html" class="btn-order-large">Order Fresh Now →</a>
   </section>
-</main>
+    </main>
     <footer class="site-footer">
         <div class="footer-container">
             <!-- Column 1: Brand & Copyright -->
@@ -403,6 +405,5 @@
             </div>
         </div>
     </footer>
-</dialog>
 </body>
 </html>
