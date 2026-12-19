@@ -55,12 +55,10 @@
     </h1>
 </header>
 <main class="recipes-page">
-  <!-- Hero Header -->
   <section class="recipes-hero">
     <h1>Atomic Bakery Recipe Book</h1>
     <p>Bake our kitchen favourites at home using NZ metric measurements. Tap ingredients to check them off or double any batch size!</p>
 
-    <!-- Filter & Print Controls -->
     <div class="recipe-toolbar">
       <div class="filter-tabs" role="tablist" aria-label="Filter recipes by category">
         <button type="button" class="filter-btn active" data-recipe-cat="all">All Recipes (6)</button>
@@ -68,8 +66,7 @@
         <button type="button" class="filter-btn" data-recipe-cat="bakery">🍞 Bakery</button>
         <button type="button" class="filter-btn" data-recipe-cat="desserts">🍰 Desserts</button>
       </div>
-
-      <button type="button" onclick="window.print()" class="jump-pill print-btn">🖨️ Print Recipes</button>
+      <button type="button" onclick="window.print()" class="jump-pill print-btn">🖨️ Print All</button>
     </div>
   </section>
 
@@ -96,21 +93,17 @@
             <button type="button" class="scale-btn active" data-scale="1">1×</button>
             <button type="button" class="scale-btn" data-scale="2">2×</button>
             <button type="button" class="reset-checks-btn">Reset</button>
-            <button type="button" class="print-single-btn" title="Print only this recipe">🖨️ Print</button>
+            <button type="button" class="print-single-btn">🖨️ Print</button>
           </div>
         </div>
-
         <ul class="ingredient-list">
           <li><label class="ingredient-item"><input type="checkbox"><span><strong class="qty" data-base="500">500</strong>g high-grade bread flour</span></label></li>
           <li><label class="ingredient-item"><input type="checkbox"><span><strong class="qty" data-base="325">325</strong>ml lukewarm water</span></label></li>
-          <li><label class="ingredient-item"><input type="checkbox"><span><strong class="qty" data-base="100">100</strong>g active bubbly sourdough starter (or 1 tsp instant yeast)</span></label></li>
+          <li><label class="ingredient-item"><input type="checkbox"><span><strong class="qty" data-base="100">100</strong>g active sourdough starter (or 1 tsp instant yeast)</span></label></li>
           <li><label class="ingredient-item"><input type="checkbox"><span><strong class="qty" data-base="12">12</strong>g fine sea salt</span></label></li>
           <li><label class="ingredient-item"><input type="checkbox"><span><strong class="qty" data-base="15">15</strong>ml extra-virgin olive oil</span></label></li>
         </ul>
-
-        <div class="baker-tip">
-          <strong>💡 Baker's Tip:</strong> Keep the centre thin and leave a 2cm puffy rim when stretching so you get those signature blistered air pockets.
-        </div>
+        <div class="baker-tip"><strong>💡 Baker's Tip:</strong> Keep the centre thin and leave a 2cm puffy rim when stretching so you get signature blistered air pockets.</div>
       </section>
 
       <section class="recipe-steps">
@@ -119,7 +112,7 @@
           <li>Whisk the active starter, lukewarm water, and olive oil in a large bowl until milky.</li>
           <li>Add the high-grade flour and sea salt, mixing until no dry flour remains. Cover and rest for 30 minutes.</li>
           <li>Perform 3 sets of stretch-and-folds spaced 30 minutes apart until smooth and elastic.</li>
-          <li>Divide into equal dough balls (~310g each), place in lightly oiled containers, and cold-ferment in the fridge for 24 hours.</li>
+          <li>Divide into equal dough balls (~310g each), place in oiled containers, and cold-ferment in the fridge for 24 hours.</li>
           <li>Rest at room temperature for 1 hour before baking. Stretch onto semolina, add toppings, and bake on a preheated pizza stone at <strong>245°C</strong> for 8–10 minutes.</li>
         </ol>
       </section>
@@ -149,10 +142,9 @@
             <button type="button" class="scale-btn active" data-scale="1">1×</button>
             <button type="button" class="scale-btn" data-scale="2">2×</button>
             <button type="button" class="reset-checks-btn">Reset</button>
-            <button type="button" class="print-single-btn" title="Print only this recipe">🖨️ Print</button>
+            <button type="button" class="print-single-btn">🖨️ Print</button>
           </div>
         </div>
-
         <ul class="ingredient-list">
           <li><label class="ingredient-item"><input type="checkbox"><span><strong class="qty" data-base="450">450</strong>g strong white bread flour</span></label></li>
           <li><label class="ingredient-item"><input type="checkbox"><span><strong class="qty" data-base="50">50</strong>g wholemeal flour</span></label></li>
@@ -160,10 +152,7 @@
           <li><label class="ingredient-item"><input type="checkbox"><span><strong class="qty" data-base="100">100</strong>g active sourdough starter</span></label></li>
           <li><label class="ingredient-item"><input type="checkbox"><span><strong class="qty" data-base="10">10</strong>g fine sea salt</span></label></li>
         </ul>
-
-        <div class="baker-tip">
-          <strong>💡 Baker's Tip:</strong> Drop 2 ice cubes behind the baking paper inside your Dutch oven right before closing the lid to create extra steam for a blistered crust.
-        </div>
+        <div class="baker-tip"><strong>💡 Baker's Tip:</strong> Drop 2 ice cubes behind the baking paper inside your Dutch oven before closing the lid to create steam for a blistered crust.</div>
       </section>
 
       <section class="recipe-steps">
@@ -173,22 +162,21 @@
           <li>Dimple in the active starter and sea salt, kneading gently for 3–4 minutes until absorbed.</li>
           <li>Bulk ferment at room temperature for 4–5 hours, doing 4 sets of coil folds every 45 minutes.</li>
           <li>Shape tightly into a round boule, dust with rice flour, and chill overnight in a banneton basket.</li>
-          <li>Score the top with a sharp blade and bake in a preheated Dutch oven at <strong>230°C</strong> covered for 20 minutes, then uncovered for 20–25 minutes until deep mahogany.</li>
+          <li>Score the top and bake in a preheated Dutch oven at <strong>230°C</strong> covered for 20 minutes, then uncovered for 20–25 minutes until deep mahogany.</li>
         </ol>
       </section>
     </div>
   </article>
-
   <!-- RECIPE 3: WARM TURKISH BREAD -->
   <article id="turkish-bread" class="recipe-card" data-category="bakery">
     <div class="recipe-card-header">
       <div>
         <span class="recipe-tag">🍞 Bakery</span>
-        <h2>Pillowy Sesame Turkish Bread</h2>
+        <h2>Pillowy Sesame Turkish Bread (Pide)</h2>
       </div>
       <div class="recipe-meta-pills">
         <span>⏱ Prep: 20 mins</span>
-        <span>⏳ Rising: 60 mins</span>
+        <span>⏳ Rise: 90 mins</span>
         <span>🔥 220°C / 425°F</span>
         <span class="yield-badge" data-base-yield="2 Oval Loaves">Yield: 2 Oval Loaves</span>
       </div>
@@ -202,38 +190,189 @@
             <button type="button" class="scale-btn active" data-scale="1">1×</button>
             <button type="button" class="scale-btn" data-scale="2">2×</button>
             <button type="button" class="reset-checks-btn">Reset</button>
-            <button type="button" class="print-single-btn" title="Print only this recipe">🖨️ Print</button>
+            <button type="button" class="print-single-btn">🖨️ Print</button>
           </div>
         </div>
-
         <ul class="ingredient-list">
-          <li><label class="ingredient-item"><input type="checkbox"><span><strong class="qty" data-base="250">250</strong>g high-grade flour</span></label></li>
-          <li><label class="ingredient-item"><input type="checkbox"><span><strong class="qty" data-base="7">7</strong>g instant dry yeast</span></label></li>
-          <li><label class="ingredient-item"><input type="checkbox"><span><strong class="qty" data-base="200">200</strong>ml warm water</span></label></li>
-          <li><label class="ingredient-item"><input type="checkbox"><span><strong class="qty" data-base="2">2</strong>tsp caster sugar + <strong class="qty" data-base="1">1</strong>tsp sea salt</span></label></li>
-          <li><label class="ingredient-item"><input type="checkbox"><span><strong class="qty" data-base="1">1</strong>tsp extra-virgin olive oil for glazing</span></label></li>
-          <li><label class="ingredient-item"><input type="checkbox"><span><strong class="qty" data-base="2">2</strong> tbsp toasted sesame seeds</span></label></li>
+          <li><label class="ingredient-item"><input type="checkbox"><span><strong class="qty" data-base="500">500</strong>g high-grade flour</span></label></li>
+          <li><label class="ingredient-item"><input type="checkbox"><span><strong class="qty" data-base="330">330</strong>ml warm water</span></label></li>
+          <li><label class="ingredient-item"><input type="checkbox"><span><strong class="qty" data-base="7">7</strong>g (2 tsp) instant dry yeast</span></label></li>
+          <li><label class="ingredient-item"><input type="checkbox"><span><strong class="qty" data-base="10">10</strong>g caster sugar + <strong class="qty" data-base="10">10</strong>g sea salt</span></label></li>
+          <li><label class="ingredient-item"><input type="checkbox"><span><strong class="qty" data-base="30">30</strong>ml extra-virgin olive oil (plus extra for brushing)</span></label></li>
+          <li><label class="ingredient-item"><input type="checkbox"><span><strong class="qty" data-base="2">2</strong> tbsp toasted sesame seeds &amp; nigella seeds</span></label></li>
         </ul>
-
-        <div class="baker-tip">
-          <strong>💡 Baker's Tip:</strong> Dip your fingertips in olive oil when pressing the classic diamond pattern into the dough so your fingers don't stick or deflate the bubbles.
-        </div>
+        <div class="baker-tip"><strong>💡 Baker's Tip:</strong> Dip your fingertips in olive oil when pressing the diamond pattern into the dough so your fingers don't stick.</div>
       </section>
 
       <section class="recipe-steps">
         <h3>Method</h3>
         <ol class="custom-list">
-          <li>Mix the flour, sugar and salt in a large mixing bowl.</li>
-          <li>Create a small well in the middle of the flour and add the yeast. Pour the water into the well and mix everything together with your hands. At this stage the dough should be very wet and fairly hard to manage.</li>
-          <li>Cover the mixing bowl with cling film and leave to prove for about one hour (or until it has doubled in size).</li>
-          <li>Flour a work surface and tip the proven dough out on to the work surface making sure to add lots of flour to avoid sticking. Shape the dough into a flat circle (about 2-3 cm high).Preheat the oven to 250° C / 480° F in the last 20 minutes of this time.</li>
-          <li>Dent the top of the dough by first drawing a rough inner circle (with your fingertips) of about 3 cm from the edge of the bread. Then fill in the centre of the inner circle with criss-crossed diagonal lines about 2-3 cm apart</li>
-          <li>Using a pastry brush, coat the top of the bread with olive oil. Sprinkle with black and white sesame seeds and press the seeds in as far as you can to make sure that they stay in the bread.</li>
-          <li>Bake the bread for 8 minutes at 250° C and then turn the oven down to 200° C and bake for another 5 minutes (or until golden brown).</li>
+          <li>Combine warm water, yeast, and sugar; let foam for 5 minutes.</li>
+          <li>Stir in flour, salt, and olive oil until a soft dough forms. Knead for 8 minutes, then rise covered for 1 hour until doubled.</li>
+          <li>Divide into 2 pieces, gently stretch each into a 30cm oval on lined trays, and rest 20 minutes.</li>
+          <li>Brush generously with olive oil, press a diamond grid pattern with oiled fingertips, and scatter with sesame and nigella seeds.</li>
+          <li>Bake at <strong>220°C</strong> for 14–16 minutes until puffed and golden brown.</li>
         </ol>
       </section>
     </div>
-    </article>
+  </article>
+
+  <!-- RECIPE 4: GINGERBREAD CHEESECAKE -->
+  <article id="gingerbread-cheesecake" class="recipe-card" data-category="desserts">
+    <div class="recipe-card-header">
+      <div>
+        <span class="recipe-tag">🍰 Seasonal Dessert</span>
+        <h2>Spiced Gingerbread Cheesecake</h2>
+      </div>
+      <div class="recipe-meta-pills">
+        <span>⏱ Prep: 25 mins</span>
+        <span>❄️ Chill: 6 hrs</span>
+        <span>🍰 20cm Springform</span>
+        <span class="yield-badge" data-base-yield="8 Slices">Yield: 8 Slices</span>
+      </div>
+    </div>
+
+    <div class="recipe-body-grid">
+      <section class="recipe-ingredients">
+        <div class="ingredients-top-row">
+          <h3>Ingredients</h3>
+          <div class="batch-controls">
+            <button type="button" class="scale-btn active" data-scale="1">1×</button>
+            <button type="button" class="scale-btn" data-scale="2">2×</button>
+            <button type="button" class="reset-checks-btn">Reset</button>
+            <button type="button" class="print-single-btn">🖨️ Print</button>
+          </div>
+        </div>
+        <ul class="ingredient-list">
+          <li><label class="ingredient-item"><input type="checkbox"><span><strong class="qty" data-base="250">250</strong>g crushed gingernut biscuits</span></label></li>
+          <li><label class="ingredient-item"><input type="checkbox"><span><strong class="qty" data-base="100">100</strong>g melted NZ unsalted butter</span></label></li>
+          <li><label class="ingredient-item"><input type="checkbox"><span><strong class="qty" data-base="500">500</strong>g full-fat cream cheese (room temp)</span></label></li>
+          <li><label class="ingredient-item"><input type="checkbox"><span><strong class="qty" data-base="110">110</strong>g soft brown sugar + <strong class="qty" data-base="2">2</strong> tbsp golden syrup</span></label></li>
+          <li><label class="ingredient-item"><input type="checkbox"><span><strong class="qty" data-base="2">2</strong> tsp ground ginger + <strong class="qty" data-base="1">1</strong> tsp cinnamon</span></label></li>
+          <li><label class="ingredient-item"><input type="checkbox"><span><strong class="qty" data-base="250">250</strong>ml cold whipping cream</span></label></li>
+        </ul>
+        <div class="baker-tip"><strong>💡 Baker's Tip:</strong> Make sure your cream cheese is fully at room temperature before whipping so the filling turns out silky-smooth.</div>
+      </section>
+
+      <section class="recipe-steps">
+        <h3>Method</h3>
+        <ol class="custom-list">
+          <li>Mix crushed gingernuts with melted butter and press firmly into the base of a lined 20cm springform tin. Chill for 20 minutes.</li>
+          <li>Beat the cream cheese, brown sugar, golden syrup, ginger, and cinnamon until smooth and creamy.</li>
+          <li>Whip the cold cream to soft peaks in a separate bowl, then gently fold into the spiced cream cheese mixture.</li>
+          <li>Smooth over the chilled biscuit base and refrigerate for at least 6 hours (or overnight) until set.</li>
+          <li>Run a warm knife around the edge to release, slice, and finish with warm salted caramel drizzle.</li>
+        </ol>
+      </section>
+    </div>
+  </article>
+  <!-- RECIPE 5: GINGERBREAD TIRAMISU -->
+  <article id="gingerbread-tiramisu" class="recipe-card" data-category="desserts">
+    <div class="recipe-card-header">
+      <div>
+        <span class="recipe-tag">🍰 New Dessert</span>
+        <h2>Espresso Gingerbread Tiramisu</h2>
+      </div>
+      <div class="recipe-meta-pills">
+        <span>⏱ Prep: 20 mins</span>
+        <span>❄️ Chill: 4 hrs</span>
+        <span>🚫 No-Bake</span>
+        <span class="yield-badge" data-base-yield="6 Portions">Yield: 6 Portions</span>
+      </div>
+    </div>
+
+    <div class="recipe-body-grid">
+      <section class="recipe-ingredients">
+        <div class="ingredients-top-row">
+          <h3>Ingredients</h3>
+          <div class="batch-controls">
+            <button type="button" class="scale-btn active" data-scale="1">1×</button>
+            <button type="button" class="scale-btn" data-scale="2">2×</button>
+            <button type="button" class="reset-checks-btn">Reset</button>
+            <button type="button" class="print-single-btn">🖨️ Print</button>
+          </div>
+        </div>
+        <ul class="ingredient-list">
+          <li><label class="ingredient-item"><input type="checkbox"><span><strong class="qty" data-base="250">250</strong>g Italian mascarpone (cold)</span></label></li>
+          <li><label class="ingredient-item"><input type="checkbox"><span><strong class="qty" data-base="250">250</strong>ml heavy whipping cream</span></label></li>
+          <li><label class="ingredient-item"><input type="checkbox"><span><strong class="qty" data-base="75">75</strong>g icing sugar + <strong class="qty" data-base="1">1</strong> tsp vanilla paste</span></label></li>
+          <li><label class="ingredient-item"><input type="checkbox"><span><strong class="qty" data-base="200">200</strong>ml strong brewed espresso (cooled)</span></label></li>
+          <li><label class="ingredient-item"><input type="checkbox"><span><strong class="qty" data-base="200">200</strong>g savoiardi (ladyfingers) &amp; crisp gingernuts</span></label></li>
+          <li><label class="ingredient-item"><input type="checkbox"><span><strong class="qty" data-base="2">2</strong> tbsp Dutch-process cocoa powder for dusting</span></label></li>
+        </ul>
+        <div class="baker-tip"><strong>💡 Baker's Tip:</strong> Dip each biscuit into the cooled espresso for just 1 second per side so they stay cake-like instead of soggy.</div>
+      </section>
+
+      <section class="recipe-steps">
+        <h3>Method</h3>
+        <ol class="custom-list">
+          <li>Whisk the mascarpone, whipping cream, icing sugar, and vanilla together until thick, smooth peaks form.</li>
+          <li>Quickly dip half the biscuits in the cooled espresso and arrange in a snug single layer in a 20cm dish.</li>
+          <li>Spread half of the mascarpone cream evenly over the espresso-soaked biscuits.</li>
+          <li>Repeat with a second layer of dipped biscuits and the remaining mascarpone cream.</li>
+          <li>Chill for at least 4 hours, then dust generously with dark cocoa powder right before serving.</li>
+        </ol>
+      </section>
+    </div>
+  </article>
+
+  <!-- RECIPE 6: CHOC-CHIP COOKIES -->
+  <article id="choc-cookies" class="recipe-card" data-category="desserts">
+    <div class="recipe-card-header">
+      <div>
+        <span class="recipe-tag">🍪 Bakery Classic</span>
+        <h2>Bakery Brown-Butter Choc-Chip Cookies</h2>
+      </div>
+      <div class="recipe-meta-pills">
+        <span>⏱ Prep: 15 mins</span>
+        <span>🔥 180°C / 350°F</span>
+        <span class="yield-badge" data-base-yield="12 Large Cookies">Yield: 12 Large Cookies</span>
+      </div>
+    </div>
+
+    <div class="recipe-body-grid">
+      <section class="recipe-ingredients">
+        <div class="ingredients-top-row">
+          <h3>Ingredients</h3>
+          <div class="batch-controls">
+            <button type="button" class="scale-btn active" data-scale="1">1×</button>
+            <button type="button" class="scale-btn" data-scale="2">2×</button>
+            <button type="button" class="reset-checks-btn">Reset</button>
+            <button type="button" class="print-single-btn">🖨️ Print</button>
+          </div>
+        </div>
+        <ul class="ingredient-list">
+          <li><label class="ingredient-item"><input type="checkbox"><span><strong class="qty" data-base="170">170</strong>g NZ unsalted butter</span></label></li>
+          <li><label class="ingredient-item"><input type="checkbox"><span><strong class="qty" data-base="150">150</strong>g soft brown sugar + <strong class="qty" data-base="100">100</strong>g caster sugar</span></label></li>
+          <li><label class="ingredient-item"><input type="checkbox"><span><strong class="qty" data-base="1">1</strong> large egg + <strong class="qty" data-base="1">1</strong> egg yolk (room temp)</span></label></li>
+          <li><label class="ingredient-item"><input type="checkbox"><span><strong class="qty" data-base="250">250</strong>g standard plain flour</span></label></li>
+          <li><label class="ingredient-item"><input type="checkbox"><span><strong class="qty" data-base="2">2</strong> tsp vanilla extract + ½ tsp baking soda + ½ tsp sea salt</span></label></li>
+          <li><label class="ingredient-item"><input type="checkbox"><span><strong class="qty" data-base="220">220</strong>g dark &amp; milk chocolate chunks</span></label></li>
+        </ul>
+        <div class="baker-tip"><strong>💡 Baker's Tip:</strong> Pull the trays from the oven while the centres still look slightly underbaked—they finish setting on the hot tray for a gooey middle.</div>
+      </section>
+
+      <section class="recipe-steps">
+        <h3>Method</h3>
+        <ol class="custom-list">
+          <li>Melt the butter in a saucepan over medium heat, swirling until golden brown and nutty (~4 minutes). Cool for 10 minutes.</li>
+          <li>Whisk the brown sugar, caster sugar, egg, extra yolk, and vanilla into the cooled brown butter until thick and glossy.</li>
+          <li>Fold in the flour, baking soda, and salt until just combined, then stir through the chocolate chunks.</li>
+          <li>Scoop 12 generous balls onto lined baking trays and chill for 30 minutes so they bake thick and chewy.</li>
+          <li>Bake at <strong>180°C</strong> for 10–12 minutes until golden at the edges. Cool on the tray for 10 minutes before eating.</li>
+        </ol>
+      </section>
+    </div>
+  </article>
+
+  <section class="menu-cta-banner">
+    <div>
+      <h2>Don't Feel Like Baking Tonight?</h2>
+      <p>Let us do the kneading—order hot pizzas, Turkish bread &amp; desserts ready in 15 minutes!</p>
+    </div>
+    <a href="Order.html" class="btn-order-large">Order Fresh Now →</a>
+  </section>
+</main>
     <footer class="site-footer">
         <div class="footer-container">
             <!-- Column 1: Brand & Copyright -->
