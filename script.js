@@ -1,18 +1,4 @@
-const printSingleBtn = card.querySelector('.print-single-btn');
-if (printSingleBtn) {
-  printSingleBtn.addEventListener('click', () => {
-    document.body.classList.add('printing-single-recipe');
-    card.classList.add('print-target');
 
-    window.print();
-
-    // Clean up classes after print dialog closes
-    setTimeout(() => {
-      document.body.classList.remove('printing-single-recipe');
-      card.classList.remove('print-target');
-    }, 500);
-  });
-}
 // === RECIPES PAGE INTERACTIVITY ===
 const recipeFilterBtns = document.querySelectorAll('[data-recipe-cat]');
 const recipeCards = document.querySelectorAll('.recipe-card');
@@ -64,6 +50,21 @@ if (recipeFilterBtns.length > 0 && recipeCards.length > 0) {
         });
       });
     }
+  });
+}
+const printSingleBtn = card.querySelector('.print-single-btn');
+if (printSingleBtn) {
+  printSingleBtn.addEventListener('click', () => {
+    document.body.classList.add('printing-single-recipe');
+    card.classList.add('print-target');
+
+    window.print();
+
+    // Clean up classes after print dialog closes
+    setTimeout(() => {
+      document.body.classList.remove('printing-single-recipe');
+      card.classList.remove('print-target');
+    }, 500);
   });
 }
 (function() {
