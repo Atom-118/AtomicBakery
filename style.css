@@ -192,6 +192,7 @@ to { opacity: 1; }
     font-weight: 400;
     font-style: normal;
     color: #1e293b;
+    font-size: 20px;
   }
 
   .recipe-ingredients h3 {
