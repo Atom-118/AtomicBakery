@@ -11,40 +11,10 @@
     <link rel="icon" type="image/jpeg" href="Pizza.png">
 </head>
 <body>
-    <div id="arduino-widget">
-  <p>Temp: <strong id="temp">--</strong> &deg;C | Humidity: <strong id="hum">--</strong> %</p>
-  <p>Pressure: <strong id="pres">--</strong> hPa | Light: <strong id="light">--</strong> %</p>
-  <p>Sound: <strong id="sound">--</strong> | Pot: <strong id="pot">--</strong> %</p>
-  <p>Relay: <strong id="relay">--</strong></p>
-  <button onclick="setRelay(true)">Relay ON</button>
-  <button onclick="setRelay(false)">Relay OFF</button>
-</div>
-
-<script>
-  async function refreshData() {
-    const res = await fetch('/api/arduino');
-    const d = await res.json();
-    if (d.temp !== undefined) {
-      document.getElementById('temp').innerText = d.temp;
-      document.getElementById('hum').innerText = d.hum;
-      document.getElementById('pres').innerText = d.pres;
-      document.getElementById('light').innerText = d.light;
-      document.getElementById('sound').innerText = d.sound;
-      document.getElementById('pot').innerText = d.pot;
-      document.getElementById('relay').innerText = d.relay ? 'ON' : 'OFF';
-    }
-  }
-
-  async function setRelay(state) {
-    await fetch('/api/arduino', {
-      method: 'PUT',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ relay: state })
-    });
-    refreshData();
-  }
-
-  setInterval(refreshData, 3000);
-  refreshData();
-</script>
+<iframe 
+  src="http://192.168.0.81/" 
+  width="600" 
+  height="400" 
+  title="Example Webpage">
+</iframe>
 </body>
