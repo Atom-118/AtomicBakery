@@ -1,7 +1,0 @@
-{
-  "name": "atomicbakery",
-  "private": true,
-  "dependencies": {
-    "@edgeone/pages-blob": "latest"
-  }
-}
